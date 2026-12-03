@@ -560,6 +560,7 @@ private:
 	void _dialog_display_load_error(String p_file, Error p_error);
 
 	void _menu_option(int p_option);
+	void _quick_script_menu_option(int p_option);
 	void _menu_confirm_current();
 	void _menu_option_confirm(int p_option, bool p_confirmed);
 
