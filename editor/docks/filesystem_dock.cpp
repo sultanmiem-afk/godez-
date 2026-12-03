@@ -78,6 +78,10 @@
 #include "scene/resources/packed_scene.h"
 #include "servers/display/display_server.h"
 
+#ifdef ANDROID_ENABLED
+#include "platform/android/display_server_android.h"
+#endif
+
 #ifdef WEB_ENABLED
 #include "core/os/time.h"
 #include "editor/export/project_zip_packer.h"
@@ -596,6 +600,9 @@ void FileSystemDock::_notification(int p_what) {
 			file_list_popup->connect(SceneStringName(id_pressed), callable_mp(this, &FileSystemDock::_file_list_rmb_option));
 			tree_popup->connect(SceneStringName(id_pressed), callable_mp(this, &FileSystemDock::_tree_rmb_option));
 			current_path_line_edit->connect(SceneStringName(text_submitted), callable_mp(this, &FileSystemDock::_navigate_to_path).bind(false, true));
+			#ifdef ANDROID_ENABLED
+			godez_import_button->get_popup()->connect(SceneStringName(id_pressed), callable_mp(this, &FileSystemDock::_godez_import_option));
+			#endif
 
 			always_show_folders = bool(EDITOR_GET("docks/filesystem/always_show_folders"));
 			thumbnail_size_setting = EDITOR_GET("docks/filesystem/thumbnail_size");
@@ -2967,6 +2974,30 @@ bool FileSystemDock::_matches_all_search_tokens(const String &p_text) {
 	return true;
 }
 
+void FileSystemDock::_godez_import_option(int p_option) {
+#ifdef ANDROID_ENABLED
+	DisplayServerAndroid *android_display_server = DisplayServerAndroid::get_singleton();
+	ERR_FAIL_NULL(android_display_server);
+	Error err = android_display_server->godez_import_show(p_option == 1, callable_mp(this, &FileSystemDock::_godez_import_completed));
+	if (err != OK) {
+		EditorNode::get_singleton()->show_warning(TTR("Could not open Android's file picker."));
+	}
+#endif
+}
+
+void FileSystemDock::_godez_import_completed(bool p_ok, int p_copied, int p_skipped, int p_failed, int64_t p_copied_bytes) {
+	if (!p_ok) {
+		EditorNode::get_singleton()->show_warning(TTR("Import was canceled or could not be completed."));
+		return;
+	}
+	if (p_copied > 0) {
+		_rescan();
+	}
+	EditorNode::get_singleton()->show_warning(vformat(
+			TTR("Import finished. Copied: %d | Skipped (already exist): %d | Failed: %d"),
+			p_copied, p_skipped, p_failed));
+}
+
 void FileSystemDock::_rescan() {
 	if (tree->has_focus()) {
 		had_focus = tree;
@@ -4630,6 +4661,19 @@ FileSystemDock::FileSystemDock() {
 	_add_create_options(quick_create_button->get_popup(), current_path);
 	quick_create_button->get_popup()->connect(SceneStringName(id_pressed), callable_mp(this, &FileSystemDock::_tree_rmb_option));
 	toolbar_hbc->add_child(quick_create_button);
+
+#ifdef ANDROID_ENABLED
+	// Import files and folders using Android's native Storage Access Framework.
+	godez_import_button = memnew(MenuButton);
+	godez_import_button->set_theme_type_variation("FlatMenuButton");
+	godez_import_button->set_text(TTRC("Import"));
+	godez_import_button->set_tooltip_text(TTRC("Import files or a complete folder into this project."));
+	godez_import_button->set_accessibility_name(TTRC("Import project files"));
+	godez_import_button->set_custom_minimum_size(Size2(56, 56) * EDSCALE);
+	godez_import_button->get_popup()->add_item(TTRC("Import Files..."), 0);
+	godez_import_button->get_popup()->add_item(TTRC("Import Folder..."), 1);
+	toolbar_hbc->add_child(godez_import_button);
+#endif
 
 	button_toggle_display_mode = memnew(Button);
 	button_toggle_display_mode->connect(SceneStringName(pressed), callable_mp(this, &FileSystemDock::_change_split_mode));
