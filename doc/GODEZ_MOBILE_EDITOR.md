@@ -43,6 +43,82 @@ Gesture arbitration must be explicit. A second touch may promote an active canva
 - Keep the 2D canvas as the primary work surface in portrait and landscape layouts.
 - Use safe-area insets and avoid placing critical controls against display cutouts or system gesture edges.
 
+## Adaptive screen sizing and responsive layout
+
+The editor must adapt to the available Android window in density-independent units. Never size the whole UI from raw physical pixels, a hard-coded device model, or a single assumed aspect ratio.
+
+### Window classes
+
+Choose layout from the current usable window width in dp (after system insets), and recalculate whenever the window size, orientation, split-screen state, or display configuration changes.
+
+| Usable width | Layout class | Required behavior |
+| --- | --- | --- |
+| Below 360 dp | Extra-compact | Canvas-first; one compact action row; panels open as full-height sheets; hide nonessential labels before shrinking touch targets |
+| 360–599 dp | Compact | Phone layout; collapsible scene tree and Inspector; one panel open at a time; canvas remains the main area |
+| 600–839 dp | Medium | Two-pane layout where practical; collapsible side panel; keep primary actions visible |
+| 840 dp and above | Expanded | Three-pane editor may be shown when each pane meets its minimum width; otherwise collapse the least-used pane |
+
+These are layout breakpoints, not supported-device limits. The layout must continue to work below and above them.
+
+### Dimension tokens
+
+Use these as starting design tokens, then verify them on real devices:
+
+- Minimum interactive target: 48 × 48 dp. Prefer 52–56 dp for frequently used mobile actions.
+- Toolbar: 56 dp high in compact layouts; allow 64 dp when labels or system insets require it.
+- Standard spacing: 8 dp; section spacing: 12–16 dp; outer content padding: 12 dp compact and 16 dp medium/expanded.
+- Compact side sheet: full usable width on narrow phones. On wider windows, target 280–320 dp and never cover the canvas permanently.
+- Scene tree / Inspector expanded pane: target 240–300 dp each; do not force both open if the remaining canvas would become unusably narrow.
+- Body text: 14–16 sp; secondary labels: 12–14 sp; important action labels: at least 14 sp.
+- All text uses sp and respects Android font scaling. All layout dimensions use dp and respect display density.
+
+### Portrait behavior
+
+- Keep the 2D canvas visible as the central work surface.
+- Place the primary actions in a reachable top or bottom action bar, accounting for status/navigation bars and display cutouts.
+- Open Scene Tree, Inspector, and other secondary tools as dismissible sheets or drawers.
+- Do not stack several permanent toolbars if that leaves too little canvas height.
+- When the keyboard opens, resize or pan the editor content so the active field remains visible; never cover text fields with the keyboard.
+
+### Landscape behavior
+
+- Use the additional width for a canvas plus one or two side panels only when minimum pane widths are satisfied.
+- Put secondary actions in compact toolbars; keep the canvas from being squeezed between fixed-width panels.
+- Respect left/right system gesture insets and display cutouts.
+- Preserve the selected node, zoom, canvas position, and open project when rotating.
+
+### Safe areas, scaling, and accessibility
+
+- Apply system window insets to the outer editor layout; do not manually assume a particular notch, camera cutout, status bar, or navigation mode.
+- Keep interactive controls outside system gesture exclusion zones unless a deliberate platform-approved interaction requires otherwise.
+- Reflow rather than clip when the user increases font size or display size.
+- Support right-to-left layout direction and Arabic text without reversing icon artwork or corrupting code-editor text direction.
+- Avoid fixed-height text containers; allow labels to wrap or move into tooltips/secondary panels.
+- Ensure dialogs and menus fit within the usable window and can scroll when content exceeds it.
+
+### Runtime adaptation rules
+
+- Base all decisions on the current usable window dimensions and density, not a one-time startup measurement.
+- Recompute layout on resize, rotation, split-screen, freeform window changes, keyboard appearance, and display scaling changes.
+- Use anchors, containers, size flags, and minimum/maximum constraints instead of absolute screen coordinates.
+- Preserve editor state while rearranging controls; responsive changes must not recreate or discard the open scene.
+- Avoid stretching the UI uniformly to fit. Reflow panels and controls while preserving touch-target and typography sizes.
+
+### Device validation matrix
+
+Before calling the mobile layout complete, test at minimum:
+
+1. Narrow phone window below 360 dp.
+2. Typical phone window from 360 to 599 dp.
+3. Large phone / small tablet window from 600 to 839 dp.
+4. Tablet or expanded window at 840 dp and above.
+5. Portrait and landscape for each available class.
+6. System font/display scaling at default and enlarged settings.
+7. Gesture navigation and three-button navigation.
+8. Notched/cutout display, split-screen, and software keyboard open.
+
+A device class is not considered validated merely because the editor launches; check clipping, overlap, scrolling, touch-target reachability, and preservation of canvas/editor state.
+
 ## Implementation sequence
 
 1. Inspect the current 2D canvas editor input path and Android editor startup/layout path on the active GODEZ branch.
