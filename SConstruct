@@ -1139,7 +1139,28 @@ env.module_dependencies = {}
 env.module_icons_paths = []
 env.doc_class_path = platform_doc_class_path
 
+# GODEZ 2D-only builds omit modules whose functionality depends on 3D or XR.
+# Keep this list explicit so shared modules remain enabled unless audited.
+godez_2d_disabled_modules = {
+    "csg",
+    "fbx",
+    "gltf",
+    "godot_physics_3d",
+    "gridmap",
+    "jolt_physics",
+    "lightmapper_rd",
+    "mobile_vr",
+    "navigation_3d",
+    "openxr",
+    "visionos_xr",
+    "webxr",
+    "vhacd",
+    "xatlas_unwrap",
+}
+
 for name, path in modules_detected.items():
+    if env["godez_2d_only"] and name in godez_2d_disabled_modules:
+        continue
     if not env[f"module_{name}_enabled"]:
         continue
     sys.path.insert(0, path)
