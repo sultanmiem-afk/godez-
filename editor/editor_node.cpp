@@ -9999,7 +9999,9 @@ EditorNode::EditorNode() {
 	ResourceLoader::set_load_callback(_resource_loaded);
 
 	// Apply setting presets in case the editor_settings file is missing values.
+#ifndef _3D_DISABLED
 	EditorSettingsDialog::update_3d_navigation_preset();
+#endif // _3D_DISABLED
 
 	screenshot_timer = memnew(Timer);
 	screenshot_timer->set_one_shot(true);
