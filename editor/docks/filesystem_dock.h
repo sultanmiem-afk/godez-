@@ -167,6 +167,9 @@ private:
 
 	Button *button_toggle_display_mode = nullptr;
 	MenuButton *quick_create_button = nullptr;
+	#ifdef ANDROID_ENABLED
+	MenuButton *godez_import_button = nullptr;
+	#endif
 	Button *button_file_list_display_mode = nullptr;
 	Button *button_hist_next = nullptr;
 	Button *button_hist_prev = nullptr;
@@ -352,6 +355,8 @@ private:
 
 	void _set_scanning_mode();
 	void _rescan();
+	void _godez_import_option(int p_option);
+	void _godez_import_completed(bool p_ok, int p_copied, int p_skipped, int p_failed, int64_t p_copied_bytes);
 
 	void _change_split_mode();
 	void _split_dragged(int p_offset);
