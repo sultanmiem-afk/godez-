@@ -303,6 +303,9 @@ public class GodotLib {
 	 */
 	public static native void filePickerCallback(boolean p_ok, String[] p_selected_paths);
 
+	/** Invoked after the dedicated GODEZ SAF project import finishes. */
+	public static native void godezImportCallback(boolean p_ok, int p_copied, int p_skipped, int p_failed, long p_copied_bytes);
+
 	/**
 	 * Invoked on the GL thread to configure the height of the virtual keyboard.
 	 */
