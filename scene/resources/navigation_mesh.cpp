@@ -32,9 +32,9 @@
 
 #include "core/object/class_db.h"
 
-#ifdef DEBUG_ENABLED
+#if defined(DEBUG_ENABLED) && !defined(GODEZ_2D_ONLY)
 #include "servers/navigation_3d/navigation_server_3d.h"
-#endif // DEBUG_ENABLED
+#endif // DEBUG_ENABLED && !GODEZ_2D_ONLY
 
 void NavigationMesh::create_from_mesh(const Ref<Mesh> &p_mesh) {
 	RWLockWrite write_lock(rwlock);
@@ -429,6 +429,7 @@ Ref<ArrayMesh> NavigationMesh::get_debug_mesh() {
 	face_mesh_array.resize(Mesh::ARRAY_MAX);
 	face_mesh_array[Mesh::ARRAY_VERTEX] = face_vertex_array;
 
+#ifndef GODEZ_2D_ONLY
 	// if enabled add vertex colors to colorize each face individually
 	bool enabled_geometry_face_random_color = NavigationServer3D::get_singleton()->get_debug_navigation_enable_geometry_face_random_color();
 	if (enabled_geometry_face_random_color) {
@@ -477,6 +478,8 @@ Ref<ArrayMesh> NavigationMesh::get_debug_mesh() {
 		Ref<StandardMaterial3D> debug_geometry_edge_material = NavigationServer3D::get_singleton()->get_debug_navigation_geometry_edge_material();
 		debug_mesh->surface_set_material(1, debug_geometry_edge_material);
 	}
+
+#endif // GODEZ_2D_ONLY
 
 	return debug_mesh;
 }
