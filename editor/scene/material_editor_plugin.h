@@ -33,13 +33,17 @@
 #include "editor/inspector/editor_inspector.h"
 #include "editor/plugins/editor_plugin.h"
 #include "editor/plugins/editor_resource_conversion_plugin.h"
+#ifndef _3D_DISABLED
 #include "scene/resources/3d/primitive_meshes.h"
 #include "scene/resources/environment.h"
+#endif
 #include "scene/resources/material.h"
 
+#ifndef _3D_DISABLED
 class Camera3D;
-class ColorRect;
 class DirectionalLight3D;
+#endif
+class ColorRect;
 class HBoxContainer;
 class MeshInstance3D;
 class SubViewport;
@@ -52,20 +56,26 @@ class MaterialEditor : public Control {
 
 	// Both 2D and 3D materials.
 	Ref<Material> material;
+	#ifndef _3D_DISABLED
 	SubViewportContainer *vc = nullptr;
 	SubViewport *viewport = nullptr;
+	#endif
 	VBoxContainer *layout_error = nullptr;
 	Label *error_label = nullptr;
 	bool is_unsupported_shader_mode = false;
+	#ifndef _3D_DISABLED
 	bool autohide_buttons = false;
+	#endif
 
 	struct ThemeCache {
+		Ref<Texture2D> checkerboard;
+		#ifndef _3D_DISABLED
 		Ref<Texture2D> light_1_icon;
 		Ref<Texture2D> light_2_icon;
 		Ref<Texture2D> sphere_icon;
 		Ref<Texture2D> box_icon;
 		Ref<Texture2D> quad_icon;
-		Ref<Texture2D> checkerboard;
+		#endif
 	} theme_cache;
 
 	// 2D canvas materials.
@@ -74,6 +84,7 @@ class MaterialEditor : public Control {
 	HBoxContainer *layout_2d = nullptr;
 	ColorRect *rect_instance = nullptr;
 
+	#ifndef _3D_DISABLED
 	// 3D spatial materials.
 	Vector2 rot;
 	Node3D *rotation = nullptr;
@@ -94,7 +105,9 @@ class MaterialEditor : public Control {
 	Button *quad_switch = nullptr;
 	Button *light_1_switch = nullptr;
 	Button *light_2_switch = nullptr;
+	#endif
 
+	#ifndef _3D_DISABLED
 	void _on_light_1_switch_pressed();
 	void _on_light_2_switch_pressed();
 	void _on_sphere_switch_pressed();
@@ -104,6 +117,7 @@ class MaterialEditor : public Control {
 	void _set_rotation(real_t p_x_degrees, real_t p_y_degrees);
 	void _store_rotation_metadata();
 	void _update_rotation();
+	#endif
 
 protected:
 	virtual void _update_theme_item_cache() override;
@@ -111,16 +125,24 @@ protected:
 	void gui_input(const Ref<InputEvent> &p_event) override;
 
 public:
+	#ifndef _3D_DISABLED
 	void set_autohide_buttons(bool p_autohide);
+	#endif
 
 	static Ref<ShaderMaterial> make_shader_material(const Ref<Material> &p_from, bool p_copy_params = true);
+	#ifndef _3D_DISABLED
 	void edit(Ref<Material> p_material, const Ref<Environment> &p_env);
+	#else
+	void edit(Ref<Material> p_material);
+	#endif
 	MaterialEditor();
 };
 
 class EditorInspectorPluginMaterial : public EditorInspectorPlugin {
 	GDCLASS(EditorInspectorPluginMaterial, EditorInspectorPlugin);
+	#ifndef _3D_DISABLED
 	Ref<Environment> env;
+	#endif
 
 public:
 	virtual bool can_handle(Object *p_object) override;
