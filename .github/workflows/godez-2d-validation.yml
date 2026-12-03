@@ -121,7 +121,7 @@ jobs:
           platform: linuxbsd
           target: template_debug
           scons-flags: >-
-            disable_3d=yes
+            godez_2d_only=yes
             tests=yes
             module_text_server_fb_enabled=yes
 
