@@ -54,8 +54,10 @@
 #include "editor/gui/editor_quick_open_dialog.h"
 #include "editor/inspector/editor_context_menu_plugin.h"
 #include "editor/inspector/multi_node_edit.h"
+#ifndef GODEZ_2D_ONLY
 #include "editor/scene/3d/node_3d_editor_plugin.h"
 #include "editor/scene/3d/node_3d_editor_viewport.h"
+#endif // GODEZ_2D_ONLY
 #include "editor/scene/canvas_item_editor_plugin.h"
 #include "editor/scene/rename_dialog.h"
 #include "editor/scene/reparent_dialog.h"
@@ -1712,9 +1714,11 @@ void SceneTreeDock::_notification(int p_what) {
 				scene_tree->connect("node_changed", callable_mp((CanvasItem *)canvas_item_plugin->get_canvas_item_editor()->get_viewport_control(), &CanvasItem::queue_redraw));
 			}
 
+#ifndef GODEZ_2D_ONLY
 			Node3DEditorPlugin *spatial_editor_plugin = Object::cast_to<Node3DEditorPlugin>(editor_data->get_editor_by_name("3D"));
 			spatial_editor_plugin->get_spatial_editor()->connect("item_lock_status_changed", callable_mp(scene_tree, &SceneTreeEditor::_update_tree).bind(false));
 			spatial_editor_plugin->get_spatial_editor()->connect("item_group_status_changed", callable_mp(scene_tree, &SceneTreeEditor::_update_tree).bind(false));
+#endif // GODEZ_2D_ONLY
 
 			filter->set_clear_button_enabled(true);
 
@@ -2874,8 +2878,10 @@ void SceneTreeDock::_toggle_editable_children(List<Node *> &p_nodes, ItemCheckSt
 			undo_redo->add_do_method(node, "set_scene_instance_load_placeholder", false);
 			undo_redo->add_undo_method(node, "set_scene_instance_load_placeholder", node->get_scene_instance_load_placeholder());
 
+#ifndef GODEZ_2D_ONLY
 			undo_redo->add_do_method(Node3DEditor::get_singleton(), "update_all_gizmos", node);
 			undo_redo->add_undo_method(Node3DEditor::get_singleton(), "update_all_gizmos", node);
+#endif // GODEZ_2D_ONLY
 		} else if (edited_scene->is_editable_instance(node)) {
 			if (p_reload) {
 				// No need for undo, as the history will be cleared with the scene reloaded.
@@ -4561,9 +4567,11 @@ void SceneTreeDock::_focus_node() {
 	if (node->is_class("CanvasItem")) {
 		CanvasItemEditorPlugin *editor = Object::cast_to<CanvasItemEditorPlugin>(editor_data->get_editor_by_name("2D"));
 		editor->get_canvas_item_editor()->focus_selection();
+#ifndef GODEZ_2D_ONLY
 	} else {
 		Node3DEditorPlugin *editor = Object::cast_to<Node3DEditorPlugin>(editor_data->get_editor_by_name("3D"));
 		editor->get_spatial_editor()->get_editor_viewport(0)->focus_selection();
+#endif // GODEZ_2D_ONLY
 	}
 }
 
