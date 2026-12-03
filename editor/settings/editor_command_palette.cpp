@@ -84,13 +84,15 @@ void EditorCommandPalette::_update_command_search(const String &search_text) {
 
 		bool is_subsequence_of_key_name = search_text.is_subsequence_ofn(r.key_name);
 		bool is_subsequence_of_display_name = search_text.is_subsequence_ofn(r.display_name);
+		bool is_subsequence_of_shortcut = !r.shortcut_text.is_empty() && r.shortcut_text != "None" && search_text.is_subsequence_ofn(r.shortcut_text);
 
-		if (is_subsequence_of_key_name || is_subsequence_of_display_name) {
+		if (is_subsequence_of_key_name || is_subsequence_of_display_name || is_subsequence_of_shortcut) {
 			if (!search_text.is_empty()) {
 				float key_name_score = is_subsequence_of_key_name ? _score_path(search_text, r.key_name.to_lower()) : .0f;
 				float display_name_score = is_subsequence_of_display_name ? _score_path(search_text, r.display_name.to_lower()) : .0f;
+				float shortcut_score = is_subsequence_of_shortcut ? _score_path(search_text, r.shortcut_text.to_lower()) : .0f;
 
-				r.score = MAX(key_name_score, display_name_score);
+				r.score = MAX(MAX(key_name_score, display_name_score), shortcut_score);
 			}
 
 			entries.push_back(r);
@@ -195,6 +197,8 @@ void EditorCommandPalette::open_popup() {
 	_update_command_search(String());
 	if (was_showed) {
 		popup(prev_rect);
+	} else if (DisplayServer::get_singleton()->is_touchscreen_available()) {
+		popup_centered_clamped(Size2(720, 560) * EDSCALE, 0.95f);
 	} else {
 		popup_centered_clamped(Size2(600, 440) * EDSCALE, 0.8f);
 	}
@@ -330,6 +334,9 @@ EditorCommandPalette::EditorCommandPalette() {
 	command_search_box->set_placeholder(TTRC("Filter Commands"));
 	command_search_box->set_accessibility_name(TTRC("Filter Commands"));
 	command_search_box->set_v_size_flags(Control::SIZE_EXPAND_FILL);
+	if (DisplayServer::get_singleton()->is_touchscreen_available()) {
+		command_search_box->set_custom_minimum_size(Size2(0, 52) * EDSCALE);
+	}
 	command_search_box->connect(SceneStringName(text_changed), callable_mp(this, &EditorCommandPalette::_update_command_search));
 	MarginContainer *margin_container_csb = memnew(MarginContainer);
 	margin_container_csb->add_child(command_search_box);
