@@ -1,4 +1,5 @@
 name: GODEZ 2D Validation
+# Validate the quick script actions menu.
 # Re-run validation after the latest 2D-only source fixes.
 
 on:
