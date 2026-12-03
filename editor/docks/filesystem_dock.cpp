@@ -600,9 +600,9 @@ void FileSystemDock::_notification(int p_what) {
 			file_list_popup->connect(SceneStringName(id_pressed), callable_mp(this, &FileSystemDock::_file_list_rmb_option));
 			tree_popup->connect(SceneStringName(id_pressed), callable_mp(this, &FileSystemDock::_tree_rmb_option));
 			current_path_line_edit->connect(SceneStringName(text_submitted), callable_mp(this, &FileSystemDock::_navigate_to_path).bind(false, true));
-			#ifdef ANDROID_ENABLED
+#ifdef ANDROID_ENABLED
 			godez_import_button->get_popup()->connect(SceneStringName(id_pressed), callable_mp(this, &FileSystemDock::_godez_import_option));
-			#endif
+#endif
 
 			always_show_folders = bool(EDITOR_GET("docks/filesystem/always_show_folders"));
 			thumbnail_size_setting = EDITOR_GET("docks/filesystem/thumbnail_size");
@@ -2985,7 +2985,7 @@ void FileSystemDock::_godez_import_option(int p_option) {
 #endif
 }
 
-void FileSystemDock::_godez_import_completed(bool p_ok, int p_copied, int p_skipped, int p_failed, int64_t p_copied_bytes) {
+void FileSystemDock::_godez_import_completed(bool p_ok, int p_copied, int p_skipped, int p_failed, int64_t) {
 	if (!p_ok) {
 		if (p_failed > 0) {
 			EditorNode::get_singleton()->show_warning(TTR("Import could not be completed. Check that the selected files are still accessible."));
