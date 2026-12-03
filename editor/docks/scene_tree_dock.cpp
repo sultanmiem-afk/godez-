@@ -49,6 +49,7 @@
 #include "editor/editor_undo_redo_manager.h"
 #include "editor/file_system/editor_file_system.h"
 #include "editor/file_system/editor_paths.h"
+#include "editor/gui/create_dialog.h"
 #include "editor/gui/editor_file_dialog.h"
 #include "editor/gui/editor_quick_open_dialog.h"
 #include "editor/inspector/editor_context_menu_plugin.h"
@@ -76,6 +77,12 @@
 #include "scene/resources/packed_scene.h"
 #include "scene/resources/style_box_flat.h"
 #include "servers/display/display_server.h"
+
+void SceneTreeDock::popup_create_node_dialog() {
+	if (create_dialog) {
+		create_dialog->popup_create(false);
+	}
+}
 
 void SceneTreeDock::_nodes_drag_begin() {
 	pending_click_select = nullptr;
