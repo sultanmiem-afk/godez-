@@ -60,6 +60,10 @@ internal class GodezSafImporter(private val context: Context, projectDirectory: 
 	private var copiedBytes = 0L
 
 	fun import(uriStrings: Array<String>): Result {
+		copiedFiles = 0
+		skippedFiles = 0
+		failedFiles = 0
+		copiedBytes = 0L
 		if (!projectRoot.exists() || !projectRoot.isDirectory) {
 			throw IOException("Project resource directory is unavailable: $projectRoot")
 		}
@@ -91,7 +95,8 @@ internal class GodezSafImporter(private val context: Context, projectDirectory: 
 			return
 		}
 		val destination = File(destinationDirectory, name).canonicalFile
-		if (!destination.toPath().startsWith(projectRoot.toPath())) {
+		val rootPrefix = if (projectRoot.path.endsWith(File.separator)) projectRoot.path else projectRoot.path + File.separator
+		if (!destination.path.startsWith(rootPrefix)) {
 			failedFiles++
 			return
 		}
@@ -121,7 +126,7 @@ internal class GodezSafImporter(private val context: Context, projectDirectory: 
 			skippedFiles++
 			return
 		}
-		if (!destination.parentFile?.exists()!!) {
+		if (destination.parentFile?.isDirectory != true) {
 			failedFiles++
 			return
 		}
@@ -159,7 +164,7 @@ internal class GodezSafImporter(private val context: Context, projectDirectory: 
 		if (rawName.isNullOrBlank() || rawName == "." || rawName == "..") {
 			return null
 		}
-		if (rawName.contains('/') || rawName.contains('\\\\') || rawName.any { it.code < 32 }) {
+		if (rawName.contains('/') || rawName.contains('\\') || rawName.any { it.code < 32 }) {
 			return null
 		}
 		return rawName
