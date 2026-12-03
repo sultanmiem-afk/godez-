@@ -3,6 +3,7 @@ name: GODEZ 2D Validation
 # Validate quick node, scene, and script actions.
 # Validate the quick script actions menu.
 # Re-run validation after the latest 2D-only source fixes.
+# Rebuild after excluding 3D import settings and preserving 2D navigation resources.
 
 on:
   push:
