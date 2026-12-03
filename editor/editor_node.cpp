@@ -8297,7 +8297,9 @@ void EditorNode::_build_file_menu(bool p_dark_mode) {
 
 	if (!export_as_menu) {
 		export_as_menu = memnew(PopupMenu);
+#ifndef GODEZ_2D_ONLY
 		export_as_menu->add_shortcut(ED_GET_SHORTCUT("editor/export_as_mesh_library"), FILE_EXPORT_MESH_LIBRARY);
+#endif // GODEZ_2D_ONLY
 		export_as_menu->connect("index_pressed", callable_mp(this, &EditorNode::_export_as_menu_option));
 	}
 	file_menu->add_submenu_node_item(TTRC("Export As..."), export_as_menu, SCENE_EXPORT_AS);
