@@ -1149,6 +1149,7 @@ godez_2d_disabled_modules = {
     "gridmap",
     "jolt_physics",
     "lightmapper_rd",
+    "meshoptimizer",
     "mobile_vr",
     "navigation_3d",
     "openxr",
