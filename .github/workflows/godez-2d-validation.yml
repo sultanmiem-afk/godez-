@@ -8,6 +8,8 @@ on:
       - "custom.py"
       - "SConstruct"
       - "core/**"
+      - "editor/**"
+      - "tests/**"
       - "servers/**"
       - "scene/**"
       - "drivers/**"
