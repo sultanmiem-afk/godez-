@@ -97,6 +97,7 @@ class DisplayServerAndroid : public DisplayServer {
 	Callable input_dialog_callback;
 
 	Callable file_picker_callback;
+	Callable godez_import_callback;
 
 	template <typename... Args>
 	void _window_callback(const Callable &p_callable, bool p_deferred, const Args &...p_rest_args) const;
@@ -139,6 +140,8 @@ public:
 
 	virtual Error file_dialog_show(const String &p_title, const String &p_current_directory, const String &p_filename, bool p_show_hidden, const DisplayServerEnums::FileDialogMode p_mode, const Vector<String> &p_filters, const Callable &p_callback, DisplayServerEnums::WindowID p_window_id) override;
 	void emit_file_picker_callback(bool p_ok, const Vector<String> &p_selected_paths);
+	Error godez_import_show(bool p_folder_mode, const Callable &p_callback);
+	void emit_godez_import_callback(bool p_ok, int p_copied, int p_skipped, int p_failed, int64_t p_copied_bytes);
 
 	virtual Color get_accent_color() const override;
 	virtual Color get_base_color() const override;
