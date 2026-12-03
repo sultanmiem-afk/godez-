@@ -44,7 +44,9 @@ class EditorFeatureProfile : public RefCounted {
 
 public:
 	enum Feature {
+#ifndef GODEZ_2D_ONLY
 		FEATURE_3D,
+#endif // GODEZ_2D_ONLY
 		FEATURE_SCRIPT,
 		FEATURE_ASSET_LIB,
 		FEATURE_SCENE_TREE,
