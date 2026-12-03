@@ -1129,97 +1129,199 @@ void register_scene_types() {
 	ClassDB::add_compatibility_class("DynamicFont", "FontFile");
 	ClassDB::add_compatibility_class("DynamicFontData", "FontFile");
 #ifndef NAVIGATION_3D_DISABLED
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Navigation3D", "Node3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Navigation2D", "Node2D");
 #endif // NAVIGATION_3D_DISABLED
 	ClassDB::add_compatibility_class("OpenSimplexNoise", "FastNoiseLite");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ProximityGroup", "Node3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ToolButton", "Button");
 	ClassDB::add_compatibility_class("YSort", "Node2D");
 	// Portal and room occlusion was replaced by raster occlusion (OccluderInstance3D node).
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Portal", "Node3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Room", "Node3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("RoomManager", "Node3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("RoomGroup", "Node3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Occluder", "Node3D");
+#endif // GODEZ_2D_ONLY
 	// The OccluderShapeSphere resource (used in the old Occluder node) is not present anymore.
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("OccluderShapeSphere", "Resource");
+#endif // GODEZ_2D_ONLY
 
 	// Renamed in 4.0.
 	// Keep alphabetical ordering to easily locate classes and avoid duplicates.
 	ClassDB::add_compatibility_class("AnimatedSprite", "AnimatedSprite2D");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ARVRCamera", "XRCamera3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ARVRController", "XRController3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ARVRAnchor", "XRAnchor3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ARVRInterface", "XRInterface");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ARVROrigin", "XROrigin3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ARVRPositionalTracker", "XRPositionalTracker");
 	ClassDB::add_compatibility_class("ARVRServer", "XRServer");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("AStar", "AStar3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("BoneAttachment", "BoneAttachment3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Camera", "Camera3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ClippedCamera", "ClippedCamera3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CSGBox", "CSGBox3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CSGCombiner", "CSGCombiner3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CSGCylinder", "CSGCylinder3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CSGMesh", "CSGMesh3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CSGPolygon", "CSGPolygon3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CSGPrimitive", "CSGPrimitive3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CSGShape", "CSGShape3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CSGSphere", "CSGSphere3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CSGTorus", "CSGTorus3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CubeMesh", "BoxMesh");
 	ClassDB::add_compatibility_class("GIProbe", "VoxelGI");
 	ClassDB::add_compatibility_class("GIProbeData", "VoxelGIData");
 	ClassDB::add_compatibility_class("GradientTexture", "GradientTexture1D");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Light", "Light3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Light2D", "PointLight2D");
 	ClassDB::add_compatibility_class("LineShape2D", "WorldBoundaryShape2D");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Listener", "AudioListener3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("MeshInstance", "MeshInstance3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("MultiMeshInstance", "MultiMeshInstance3D");
+#endif // GODEZ_2D_ONLY
 #ifndef NAVIGATION_3D_DISABLED
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("NavigationAgent", "NavigationAgent3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("NavigationMeshInstance", "NavigationRegion3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("NavigationObstacle", "NavigationObstacle3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("NavigationRegion", "NavigationRegion3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("NavigationServer", "NavigationServer3D");
+#endif // GODEZ_2D_ONLY
 #endif // NAVIGATION_3D_DISABLED
 #ifndef NAVIGATION_2D_DISABLED
 	ClassDB::add_compatibility_class("NavigationPolygonInstance", "NavigationRegion2D");
 	ClassDB::add_compatibility_class("Navigation2DServer", "NavigationServer2D");
 #endif // NAVIGATION_2D_DISABLED
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("OmniLight", "OmniLight3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("PanoramaSky", "Sky");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Particles", "GPUParticles3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Particles2D", "GPUParticles2D");
 	ClassDB::add_compatibility_class("ParticlesMaterial", "ParticleProcessMaterial");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Path", "Path3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("PathFollow", "PathFollow3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Position2D", "Marker2D");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Position3D", "Marker3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ProceduralSky", "Sky");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("RemoteTransform", "RemoteTransform3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ShortCut", "Shortcut");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Skeleton", "Skeleton3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("SkeletonIK", "SkeletonIK3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Spatial", "Node3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("SpatialGizmo", "Node3DGizmo");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("SpatialMaterial", "StandardMaterial3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("SpotLight", "SpotLight3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Sprite", "Sprite2D");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("StaticBody", "StaticBody3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("StreamTexture", "CompressedTexture2D");
 	ClassDB::add_compatibility_class("TextureProgress", "TextureProgressBar");
 	ClassDB::add_compatibility_class("VideoPlayer", "VideoStreamPlayer");
 	ClassDB::add_compatibility_class("ViewportContainer", "SubViewportContainer");
 	ClassDB::add_compatibility_class("Viewport", "SubViewport");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("VisibilityEnabler", "VisibleOnScreenEnabler3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("VisibilityNotifier", "VisibleOnScreenNotifier3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("VisibilityNotifier2D", "VisibleOnScreenNotifier2D");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("VisibilityNotifier3D", "VisibleOnScreenNotifier3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("VisualServer", "RenderingServer");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("World", "World3D");
+#endif // GODEZ_2D_ONLY
 #ifndef PHYSICS_2D_DISABLED
 	ClassDB::add_compatibility_class("Physics2DDirectBodyState", "PhysicsDirectBodyState2D");
 	ClassDB::add_compatibility_class("Physics2DDirectSpaceState", "PhysicsDirectSpaceState2D");
@@ -1229,48 +1331,128 @@ void register_scene_types() {
 	ClassDB::add_compatibility_class("RayShape2D", "SeparationRayShape2D");
 #endif // PHYSICS_2D_DISABLED
 #ifndef PHYSICS_3D_DISABLED
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Area", "Area3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("BoxShape", "BoxShape3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CapsuleShape", "CapsuleShape3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CollisionObject", "CollisionObject3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CollisionPolygon", "CollisionPolygon3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CollisionShape", "CollisionShape3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ConcavePolygonShape", "ConcavePolygonShape3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ConeTwistJoint", "ConeTwistJoint3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("ConvexPolygonShape", "ConvexPolygonShape3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CPUParticles", "CPUParticles3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("CylinderShape", "CylinderShape3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("DirectionalLight", "DirectionalLight3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("EditorSpatialGizmo", "EditorNode3DGizmo");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("EditorSpatialGizmoPlugin", "EditorNode3DGizmoPlugin");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Generic6DOFJoint", "Generic6DOFJoint3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("HeightMapShape", "HeightMapShape3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("HingeJoint", "HingeJoint3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Joint", "Joint3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("KinematicBody", "CharacterBody3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("KinematicBody2D", "CharacterBody2D");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("KinematicCollision", "KinematicCollision3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("PhysicsBody", "PhysicsBody3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("PhysicalBone", "PhysicalBone3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("PhysicsDirectBodyState", "PhysicsDirectBodyState3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("PhysicsDirectSpaceState", "PhysicsDirectSpaceState3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("PhysicsServer", "PhysicsServer3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("PhysicsShapeQueryParameters", "PhysicsShapeQueryParameters3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("PinJoint", "PinJoint3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("PlaneShape", "WorldBoundaryShape3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("RayCast", "RayCast3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("RayShape", "SeparationRayShape3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("RigidBody", "RigidBody3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("RigidDynamicBody2D", "RigidBody2D");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("RigidDynamicBody3D", "RigidBody3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("Shape", "Shape3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("SliderJoint", "SliderJoint3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("SoftBody", "SoftBody3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("SoftDynamicBody3D", "SoftBody3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("SphereShape", "SphereShape3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("SpringArm", "SpringArm3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("VehicleBody", "VehicleBody3D");
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("VehicleWheel", "VehicleWheel3D");
+#endif // GODEZ_2D_ONLY
 #endif // PHYSICS_3D_DISABLED
 
 	// VisualShader classes.
@@ -1310,7 +1492,9 @@ void register_scene_types() {
 	ClassDB::add_compatibility_class("StreamCubemapArray", "CompressedCubemapArray");
 	ClassDB::add_compatibility_class("StreamTexture2D", "CompressedTexture2D");
 	ClassDB::add_compatibility_class("StreamTexture2DArray", "CompressedTexture2DArray");
+#ifndef GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("StreamTexture3D", "CompressedTexture3D");
+#endif // GODEZ_2D_ONLY
 	ClassDB::add_compatibility_class("StreamTextureLayered", "CompressedTextureLayered");
 	ClassDB::add_compatibility_class("VisualShaderNodeFloatUniform", "VisualShaderNodeFloatParameter");
 #endif /* DISABLE_DEPRECATED */
