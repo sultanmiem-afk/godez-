@@ -139,3 +139,33 @@ A device class is not considered validated merely because the editor launches; c
 - Mouse and keyboard editing behave as before.
 - The editor remains usable in portrait and landscape orientations.
 - No fixed frame-rate promise is made; frame pacing is measured on real Android devices.
+
+## Android quick asset import
+
+The mobile editor should provide a prominent **Import / Restore files** action that opens Android's system Storage Access Framework picker instead of asking the user to leave GODEZ and manually move files with a separate file-manager app.
+
+### Picker behavior
+
+- Launch the Android system picker at **Downloads** when the provider supports an initial location hint. Android or a document provider may ignore that hint; the picker must still remain usable.
+- Offer two clear paths: **Choose files** (multiple selection) and **Choose folder** (tree selection).
+- Use Android's document picker APIs and persist URI permissions only when the platform grants them. Do not request broad storage access just for importing.
+- After selection, show a simple confirmation with the selected names and destination inside the current project.
+- Default to **Copy into project** so the project remains portable and does not break when the original Downloads item is moved or deleted.
+- For folder selection, recursively copy supported files and preserve the folder structure. Handle nested folders, duplicate names, cancellation, read errors, and large imports without freezing the editor.
+- For file selection, allow multiple files in one operation.
+- Import through Godot's existing resource/import pipeline. Let Godot determine which formats are supported by the current build; do not claim that every extension is supported.
+- Never silently overwrite an existing project file. Offer a clear conflict choice (keep both / replace / skip).
+- Show progress and a final summary (imported, skipped, failed), with a way to open the destination folder in the FileSystem dock.
+- Keep the normal desktop file dialog and existing project workflows unchanged.
+
+### Acceptance checks
+
+- Tapping the mobile Import / Restore action opens Android's native document picker.
+- The picker starts in Downloads when the Android provider honors the initial URI.
+- Users can select multiple files or a whole folder without manually moving items first.
+- Imported content is copied into the selected project folder and appears after the normal Godot filesystem scan/import completes.
+- Cancelling the picker makes no project changes.
+- Duplicate files are never overwritten without an explicit choice.
+- Large folder imports run asynchronously and report partial failures without losing already copied files.
+- The feature works with Android's Storage Access Framework and does not depend on a specific manufacturer's file-manager app.
+
