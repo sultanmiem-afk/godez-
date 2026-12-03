@@ -1531,12 +1531,14 @@ void GameView::_feature_profile_changed() {
 
 	suspend_button->set_disabled(active_sessions == 0 || !is_feature_enabled);
 
+#ifndef GODEZ_2D_ONLY
 	bool is_3d_enabled = is_profile_null || !profile->is_feature_disabled(EditorFeatureProfile::FEATURE_3D);
 	if (!is_3d_enabled && node_type_button[RuntimeNodeSelect::NODE_TYPE_3D]->is_pressed()) {
 		node_type_button[RuntimeNodeSelect::NODE_TYPE_NONE]->set_pressed(true);
 		_node_type_pressed(RuntimeNodeSelect::NODE_TYPE_NONE);
 	}
 	node_type_button[RuntimeNodeSelect::NODE_TYPE_3D]->set_visible(is_3d_enabled);
+#endif // GODEZ_2D_ONLY
 }
 
 Button *GameView::_setup_button(const StringName &p_icon, const Ref<ButtonGroup> &p_group, const Ref<Shortcut> &p_shortcut) {
