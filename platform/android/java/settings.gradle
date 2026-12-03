@@ -1,6 +1,13 @@
 // Configure the root project.
 pluginManagement {
     apply from: 'app/config.gradle'
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == 'org.jetbrains.kotlin.android') {
+                useModule("org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.21")
+            }
+        }
+    }
 
     plugins {
         id 'com.android.application' version versions.androidGradlePlugin
