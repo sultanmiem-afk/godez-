@@ -49,7 +49,9 @@ class EditorToaster;
 class EditorUndoRedoManager;
 class ScenePaint2DEditor;
 class FileSystemDock;
+#ifndef GODEZ_2D_ONLY
 class Mesh;
+#endif
 class Node;
 class PropertySelector;
 class SceneTreeDialog;
@@ -81,8 +83,12 @@ class EditorInterface : public Object {
 
 	// Editor tools.
 
+	#ifndef GODEZ_2D_ONLY
 	TypedArray<Texture2D> _make_mesh_previews(const TypedArray<Mesh> &p_meshes, int p_preview_size);
+#endif
+	#ifndef GODEZ_2D_ONLY
 	AABB _calculate_aabb_for_scene(Node *p_node, AABB &p_scene_aabb);
+#endif
 
 protected:
 	static void _bind_methods();
@@ -112,8 +118,10 @@ public:
 	EditorUndoRedoManager *get_editor_undo_redo() const;
 	ScenePaint2DEditor *get_scene_paint_2d() const;
 
+	#ifndef GODEZ_2D_ONLY
 	Vector<Ref<Texture2D>> make_mesh_previews(const Vector<Ref<Mesh>> &p_meshes, Vector<Transform3D> *p_transforms, int p_preview_size);
 	void make_scene_preview(const String &p_path, Node *p_scene, int p_preview_size);
+#endif
 
 	void set_plugin_enabled(const String &p_plugin, bool p_enabled);
 	bool is_plugin_enabled(const String &p_plugin) const;
@@ -128,7 +136,9 @@ public:
 #endif
 	ScriptEditor *get_script_editor() const;
 	SubViewport *get_editor_viewport_2d() const;
+	#ifndef GODEZ_2D_ONLY
 	SubViewport *get_editor_viewport_3d(int p_idx = 0) const;
+#endif
 
 #ifndef DISABLE_DEPRECATED
 	void set_main_screen_editor(const String &p_name);
@@ -141,10 +151,12 @@ public:
 	float get_editor_scale() const;
 	String get_editor_language() const;
 
+	#ifndef GODEZ_2D_ONLY
 	bool is_node_3d_snap_enabled() const;
 	real_t get_node_3d_translate_snap() const;
 	real_t get_node_3d_rotate_snap() const;
 	real_t get_node_3d_scale_snap() const;
+#endif
 
 	void popup_dialog(Window *p_dialog, const Rect2i &p_screen_rect = Rect2i());
 	void popup_dialog_centered(Window *p_dialog, const Size2i &p_minsize = Size2i());
