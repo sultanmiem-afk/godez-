@@ -5042,15 +5042,22 @@ void SceneTreeDock::_feature_profile_changed() {
 	if (profile.is_valid()) {
 		profile_allow_editing = !profile->is_feature_disabled(EditorFeatureProfile::FEATURE_SCENE_TREE);
 		profile_allow_script_editing = !profile->is_feature_disabled(EditorFeatureProfile::FEATURE_SCRIPT);
+#ifndef GODEZ_2D_ONLY
 		bool profile_allow_3d = !profile->is_feature_disabled(EditorFeatureProfile::FEATURE_3D);
-
 		button_3d->set_visible(profile_allow_3d);
+#else
+		button_3d->hide();
+#endif // GODEZ_2D_ONLY
 		button_add->set_visible(profile_allow_editing);
 		button_instance->set_visible(profile_allow_editing);
 		scene_tree->set_can_rename(profile_allow_editing);
 
 	} else {
+#ifndef GODEZ_2D_ONLY
 		button_3d->set_visible(true);
+#else
+		button_3d->hide();
+#endif // GODEZ_2D_ONLY
 		button_add->set_visible(true);
 		button_instance->set_visible(true);
 		scene_tree->set_can_rename(true);
