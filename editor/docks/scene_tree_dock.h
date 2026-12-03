@@ -377,7 +377,7 @@ public:
 
 	void replace_node(Node *p_node, Node *p_by_node);
 
-	void popup_create_node_dialog() { if (create_dialog) create_dialog->popup_create(false); }
+	void popup_create_node_dialog();
 	void attach_script_to_selected(bool p_extend);
 	void open_script_dialog(Node *p_for_node, bool p_extend);
 
