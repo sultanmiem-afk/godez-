@@ -264,6 +264,20 @@ void DisplayServerAndroid::emit_file_picker_callback(bool p_ok, const Vector<Str
 	}
 }
 
+Error DisplayServerAndroid::godez_import_show(bool p_folder_mode, const Callable &p_callback) {
+	GodotJavaWrapper *godot_java = OS_Android::get_singleton()->get_godot_java();
+	ERR_FAIL_NULL_V(godot_java, FAILED);
+	godez_import_callback = p_callback;
+	return godot_java->show_godez_import_picker(p_folder_mode);
+}
+
+void DisplayServerAndroid::emit_godez_import_callback(bool p_ok, int p_copied, int p_skipped, int p_failed, int64_t p_copied_bytes) {
+	if (godez_import_callback.is_valid()) {
+		godez_import_callback.call_deferred(p_ok, p_copied, p_skipped, p_failed, p_copied_bytes);
+		godez_import_callback = Callable();
+	}
+}
+
 Color DisplayServerAndroid::get_accent_color() const {
 	GodotJavaWrapper *godot_java = OS_Android::get_singleton()->get_godot_java();
 	ERR_FAIL_NULL_V(godot_java, Color(0, 0, 0, 0));
