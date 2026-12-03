@@ -90,10 +90,18 @@
 #include "editor/gui/editor_toaster.h"
 #include "editor/gui/progress_dialog.h"
 #include "editor/gui/window_wrapper.h"
+#ifndef GODEZ_2D_ONLY
 #include "editor/import/3d/editor_import_collada.h"
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 #include "editor/import/3d/resource_importer_obj.h"
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 #include "editor/import/3d/resource_importer_scene.h"
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 #include "editor/import/3d/scene_import_settings.h"
+#endif // GODEZ_2D_ONLY
 #include "editor/import/audio_stream_import_settings.h"
 #include "editor/import/dynamic_font_import_settings.h"
 #include "editor/import/fbx_importer_manager.h"
@@ -126,13 +134,23 @@
 #include "editor/run/editor_run.h"
 #include "editor/run/editor_run_bar.h"
 #include "editor/run/game_view_plugin.h"
+#ifndef GODEZ_2D_ONLY
 #include "editor/scene/3d/material_3d_conversion_plugins.h"
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 #include "editor/scene/3d/mesh_library_editor_plugin.h"
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 #ifndef GODEZ_2D_ONLY
 #include "editor/scene/3d/node_3d_editor_plugin.h"
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 #include "editor/scene/3d/node_3d_editor_viewport.h"
+#endif // GODEZ_2D_ONLY
 #endif
+#ifndef GODEZ_2D_ONLY
 #include "editor/scene/3d/root_motion_editor_plugin.h"
+#endif // GODEZ_2D_ONLY
 #include "editor/scene/canvas_item_editor_plugin.h"
 #include "editor/scene/editor_scene_tabs.h"
 #include "editor/scene/material_editor_plugin.h"
@@ -159,7 +177,9 @@
 #include "editor/version_control/version_control_editor_plugin.h"
 #include "main/main.h"
 #include "scene/2d/node_2d.h"
+#ifndef GODEZ_2D_ONLY
 #include "scene/3d/bone_attachment_3d.h"
+#endif // GODEZ_2D_ONLY
 #include "scene/animation/animation_tree.h"
 #include "scene/gui/color_picker.h"
 #include "scene/gui/control.h"
@@ -176,7 +196,9 @@
 #include "scene/main/timer.h"
 #include "scene/main/window.h"
 #include "scene/property_utils.h"
+#ifndef GODEZ_2D_ONLY
 #include "scene/resources/3d/mesh_library.h"
+#endif // GODEZ_2D_ONLY
 #include "scene/resources/dpi_texture.h"
 #include "scene/resources/image_texture.h"
 #include "scene/resources/packed_scene.h"
@@ -187,8 +209,12 @@
 #include "servers/display/display_server.h"
 #include "servers/display/display_server_enums.h"
 #include "servers/navigation_2d/navigation_server_2d.h"
+#ifndef GODEZ_2D_ONLY
 #include "servers/navigation_3d/navigation_server_3d.h"
+#endif // GODEZ_2D_ONLY
+#ifndef GODEZ_2D_ONLY
 #include "servers/physics_3d/physics_server_3d_manager.h"
+#endif // GODEZ_2D_ONLY
 #include "servers/rendering/rendering_device.h"
 #include "servers/rendering/rendering_server.h"
 
@@ -213,7 +239,9 @@
 #endif // PHYSICS_2D_DISABLED
 
 #ifndef PHYSICS_3D_DISABLED
+#ifndef GODEZ_2D_ONLY
 #include "servers/physics_3d/physics_server_3d.h"
+#endif // GODEZ_2D_ONLY
 #endif // PHYSICS_3D_DISABLED
 
 #ifdef ANDROID_ENABLED
@@ -457,10 +485,14 @@ void EditorNode::shortcut_input(const Ref<InputEvent> &p_event) {
 				Node *node_with_visibility;
 				node_with_visibility = Object::cast_to<CanvasItem>(E);
 				if (!node_with_visibility || !node_with_visibility->is_inside_tree()) {
+					#ifndef GODEZ_2D_ONLY
 					node_with_visibility = Object::cast_to<Node3D>(E);
 					if (!node_with_visibility || !node_with_visibility->is_inside_tree()) {
 						continue;
 					}
+					#else
+					continue;
+					#endif
 				}
 
 				undo_redo->add_do_method(node_with_visibility, "set_visible", !node_with_visibility->get("visible"));
@@ -624,6 +656,7 @@ void EditorNode::_update_from_settings() {
 	NavigationServer2D::get_singleton()->set_debug_navigation_enable_edge_lines(GLOBAL_GET("debug/shapes/navigation/2d/enable_edge_lines"));
 	NavigationServer2D::get_singleton()->set_debug_navigation_enable_geometry_face_random_color(GLOBAL_GET("debug/shapes/navigation/2d/enable_geometry_face_random_color"));
 
+#ifndef GODEZ_2D_ONLY
 	NavigationServer3D::get_singleton()->set_debug_navigation_edge_connection_color(GLOBAL_GET("debug/shapes/navigation/3d/edge_connection_color"));
 	NavigationServer3D::get_singleton()->set_debug_navigation_geometry_edge_color(GLOBAL_GET("debug/shapes/navigation/3d/geometry_edge_color"));
 	NavigationServer3D::get_singleton()->set_debug_navigation_geometry_face_color(GLOBAL_GET("debug/shapes/navigation/3d/geometry_face_color"));
@@ -634,6 +667,7 @@ void EditorNode::_update_from_settings() {
 	NavigationServer3D::get_singleton()->set_debug_navigation_enable_edge_lines(GLOBAL_GET("debug/shapes/navigation/3d/enable_edge_lines"));
 	NavigationServer3D::get_singleton()->set_debug_navigation_enable_edge_lines_xray(GLOBAL_GET("debug/shapes/navigation/3d/enable_edge_lines_xray"));
 	NavigationServer3D::get_singleton()->set_debug_navigation_enable_geometry_face_random_color(GLOBAL_GET("debug/shapes/navigation/3d/enable_geometry_face_random_color"));
+#endif // GODEZ_2D_ONLY
 #endif // DEBUG_ENABLED
 }
 
@@ -2321,9 +2355,12 @@ void EditorNode::_find_node_types(Node *p_node, int &count_2d, int &count_3d) {
 
 	if (p_node->is_class("CanvasItem")) {
 		count_2d++;
-	} else if (p_node->is_class("Node3D")) {
+	}
+#ifndef GODEZ_2D_ONLY
+	else if (p_node->is_class("Node3D")) {
 		count_3d++;
 	}
+#endif // GODEZ_2D_ONLY
 
 	for (int i = 0; i < p_node->get_child_count(); i++) {
 		_find_node_types(p_node->get_child(i), count_2d, count_3d);
@@ -2357,11 +2394,11 @@ void EditorNode::_save_scene_with_preview(String p_file, int p_idx) {
 				img = viewport_texture->get_image();
 			}
 		} else {
+#ifndef GODEZ_2D_ONLY
 			// The 3D editor may be disabled as a feature, but scenes can still be opened.
 			// This check prevents the preview from regenerating in case those scenes are then saved.
 			// The preview will be generated if no feature profile is set (as the 3D editor is enabled by default).
 			Ref<EditorFeatureProfile> profile = feature_profile_manager->get_current_profile();
-#ifndef GODEZ_2D_ONLY
 			if (profile.is_null() || !profile->is_feature_disabled(EditorFeatureProfile::FEATURE_3D)) {
 				img = Node3DEditor::get_singleton()->get_editor_viewport(0)->get_viewport_node()->get_texture()->get_image();
 			}
@@ -5399,10 +5436,12 @@ void EditorNode::get_preload_scene_modification_table(
 				if (canvas_item) {
 					new_additive_node_entry.transform_2d = canvas_item->get_transform();
 				}
+#ifndef GODEZ_2D_ONLY
 				Node3D *node_3d = Object::cast_to<Node3D>(p_node);
 				if (node_3d) {
 					new_additive_node_entry.transform_3d = node_3d->get_transform();
 				}
+#endif // GODEZ_2D_ONLY
 
 				p_instance_modifications.addition_list.push_back(new_additive_node_entry);
 			}
@@ -7303,6 +7342,7 @@ void EditorNode::_file_access_close_error_notify_impl(const String &p_str) {
 // tree so that editor scripts which create transient nodes will have the opportunity
 // to recreate them.
 void EditorNode::_notify_nodes_scene_reimported(Node *p_node, Array p_reimported_nodes) {
+#ifndef GODEZ_2D_ONLY
 	Skeleton3D *skel_3d = Object::cast_to<Skeleton3D>(p_node);
 	if (skel_3d) {
 		skel_3d->reset_bone_poses();
@@ -7312,6 +7352,7 @@ void EditorNode::_notify_nodes_scene_reimported(Node *p_node, Array p_reimported
 			attachment->notify_rebind_required();
 		}
 	}
+#endif // GODEZ_2D_ONLY
 
 	p_node->call(SNAME("_nodes_scene_reimported"), p_reimported_nodes);
 
@@ -7742,10 +7783,12 @@ void EditorNode::reload_instances_with_path_in_edited_scenes() {
 						node_2d->set_transform(additive_node_entry.transform_2d);
 					}
 
+#ifndef GODEZ_2D_ONLY
 					Node3D *node_3d = Object::cast_to<Node3D>(additive_node_entry.node);
 					if (node_3d) {
 						node_3d->set_transform(additive_node_entry.transform_3d);
 					}
+#endif // GODEZ_2D_ONLY
 				}
 			}
 
@@ -8581,7 +8624,9 @@ HashMap<String, Variant> EditorNode::get_initial_settings() {
 	settings["display/window/stretch/mode"] = "canvas_items";
 	settings["gui/common/auto_focus_strategy"] = Control::AutoFocusStrategy::STRATEGY_BALLOON;
 	settings["input_devices/joypads/ignore_joypad_on_unfocused_application"] = true;
+#ifndef GODEZ_2D_ONLY
 	settings["physics/3d/physics_engine"] = PhysicsServer3DManager::JOLT_PHYSICS_NAME;
+#endif // GODEZ_2D_ONLY
 	settings["rendering/rendering_device/driver.windows"] = "d3d12";
 	settings["rendering/lights_and_shadows/multi_bounce_occlusion/enabled"] = true;
 	return settings;
@@ -8603,11 +8648,13 @@ EditorNode::EditorNode() {
 		AudioServer::get_singleton()->set_enable_tagging_used_audio_streams(true);
 
 		// No navigation by default if in editor.
+#ifndef GODEZ_2D_ONLY
 		if (NavigationServer3D::get_singleton()->get_debug_enabled()) {
 			NavigationServer3D::get_singleton()->set_active(true);
 		} else {
 			NavigationServer3D::get_singleton()->set_active(false);
 		}
+#endif // GODEZ_2D_ONLY
 
 		// No physics by default if in editor.
 #ifndef PHYSICS_3D_DISABLED
@@ -8768,9 +8815,11 @@ EditorNode::EditorNode() {
 		import_cubemap_array->set_mode(ResourceImporterLayeredTexture::MODE_CUBEMAP_ARRAY);
 		ResourceFormatImporter::get_singleton()->add_importer(import_cubemap_array);
 
+#ifndef GODEZ_2D_ONLY
 		Ref<ResourceImporterLayeredTexture> import_3d = memnew(ResourceImporterLayeredTexture(true));
 		import_3d->set_mode(ResourceImporterLayeredTexture::MODE_3D);
 		ResourceFormatImporter::get_singleton()->add_importer(import_3d);
+#endif // GODEZ_2D_ONLY
 
 		Ref<ResourceImporterImage> import_image;
 		import_image.instantiate();
@@ -9286,13 +9335,17 @@ EditorNode::EditorNode() {
 
 	// Use the Ctrl modifier so F2 can be used to rename nodes in the scene tree dock.
 	ED_SHORTCUT_AND_COMMAND("editor/editor_2d", TTRC("Open 2D Workspace"), KeyModifierMask::CTRL | Key::F1);
+#ifndef GODEZ_2D_ONLY
 	ED_SHORTCUT_AND_COMMAND("editor/editor_3d", TTRC("Open 3D Workspace"), KeyModifierMask::CTRL | Key::F2);
+#endif // GODEZ_2D_ONLY
 	ED_SHORTCUT_AND_COMMAND("editor/editor_script", TTRC("Open Script Editor"), KeyModifierMask::CTRL | Key::F3);
 	ED_SHORTCUT_AND_COMMAND("editor/editor_game", TTRC("Open Game View"), KeyModifierMask::CTRL | Key::F4);
 	ED_SHORTCUT_AND_COMMAND("editor/editor_asset_store", TTRC("Open Asset Store"), KeyModifierMask::CTRL | Key::F5);
 
 	ED_SHORTCUT_OVERRIDE("editor/editor_2d", "macos", KeyModifierMask::META | KeyModifierMask::CTRL | Key::KEY_1);
+#ifndef GODEZ_2D_ONLY
 	ED_SHORTCUT_OVERRIDE("editor/editor_3d", "macos", KeyModifierMask::META | KeyModifierMask::CTRL | Key::KEY_2);
+#endif // GODEZ_2D_ONLY
 	ED_SHORTCUT_OVERRIDE("editor/editor_script", "macos", KeyModifierMask::META | KeyModifierMask::CTRL | Key::KEY_3);
 	ED_SHORTCUT_OVERRIDE("editor/editor_game", "macos", KeyModifierMask::META | KeyModifierMask::CTRL | Key::KEY_4);
 	ED_SHORTCUT_OVERRIDE("editor/editor_asset_store", "macos", KeyModifierMask::META | KeyModifierMask::CTRL | Key::KEY_5);
@@ -9703,29 +9756,41 @@ EditorNode::EditorNode() {
 		particles_mat_convert.instantiate();
 		resource_conversion_plugins.push_back(particles_mat_convert);
 
+#ifndef GODEZ_2D_ONLY
 		Ref<StandardMaterial3DConversionPlugin> spatial_mat_convert;
 		spatial_mat_convert.instantiate();
 		resource_conversion_plugins.push_back(spatial_mat_convert);
+#endif // GODEZ_2D_ONLY
 
+#ifndef GODEZ_2D_ONLY
 		Ref<ORMMaterial3DConversionPlugin> orm_mat_convert;
 		orm_mat_convert.instantiate();
 		resource_conversion_plugins.push_back(orm_mat_convert);
+#endif // GODEZ_2D_ONLY
 
+#ifndef GODEZ_2D_ONLY
 		Ref<ProceduralSkyMaterialConversionPlugin> procedural_sky_mat_convert;
 		procedural_sky_mat_convert.instantiate();
 		resource_conversion_plugins.push_back(procedural_sky_mat_convert);
+#endif // GODEZ_2D_ONLY
 
+#ifndef GODEZ_2D_ONLY
 		Ref<PanoramaSkyMaterialConversionPlugin> panorama_sky_mat_convert;
 		panorama_sky_mat_convert.instantiate();
 		resource_conversion_plugins.push_back(panorama_sky_mat_convert);
+#endif // GODEZ_2D_ONLY
 
+#ifndef GODEZ_2D_ONLY
 		Ref<PhysicalSkyMaterialConversionPlugin> physical_sky_mat_convert;
 		physical_sky_mat_convert.instantiate();
 		resource_conversion_plugins.push_back(physical_sky_mat_convert);
+#endif // GODEZ_2D_ONLY
 
+#ifndef GODEZ_2D_ONLY
 		Ref<FogMaterialConversionPlugin> fog_mat_convert;
 		fog_mat_convert.instantiate();
 		resource_conversion_plugins.push_back(fog_mat_convert);
+#endif // GODEZ_2D_ONLY
 	}
 
 	update_spinner_step_msec = OS::get_singleton()->get_ticks_msec();
