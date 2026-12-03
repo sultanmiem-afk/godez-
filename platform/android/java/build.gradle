@@ -1,5 +1,19 @@
-plugins {
-    id 'io.github.gradle-nexus.publish-plugin'
+buildscript {
+    // Publishing is not needed for CI editor APK builds. Avoid resolving the
+    // external Nexus plugin in that path, while keeping publishing available locally.
+    if (!gradle.startParameter.projectProperties.containsKey("godez_ci_build")) {
+        repositories {
+            gradlePluginPortal()
+            mavenCentral()
+        }
+        dependencies {
+            classpath "io.github.gradle-nexus:publish-plugin:1.3.0"
+        }
+    }
+}
+
+if (!project.hasProperty("godez_ci_build")) {
+    apply plugin: 'io.github.gradle-nexus.publish-plugin'
 }
 
 apply from: 'app/config.gradle'
