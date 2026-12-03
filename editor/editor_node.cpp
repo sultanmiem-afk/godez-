@@ -1051,7 +1051,9 @@ void EditorNode::_notification(int p_what) {
 			_update_theme(true);
 
 			OS::get_singleton()->set_low_processor_usage_mode_sleep_usec(int(EDITOR_GET("interface/editor/timers/low_processor_mode_sleep_usec")));
+#ifndef GODEZ_2D_ONLY
 			get_tree()->get_root()->set_as_audio_listener_3d(false);
+#endif // GODEZ_2D_ONLY
 			get_tree()->get_root()->set_as_audio_listener_2d(false);
 			get_tree()->get_root()->set_snap_2d_transforms_to_pixel(false);
 			get_tree()->get_root()->set_snap_2d_vertices_to_pixel(false);
@@ -2883,6 +2885,7 @@ void EditorNode::_dialog_action(String p_file) {
 			}
 		} break;
 
+#ifndef GODEZ_2D_ONLY
 		case FILE_EXPORT_MESH_LIBRARY: {
 			const Dictionary &fd_options = file_export_lib->get_selected_options();
 			bool merge_with_existing_library = fd_options.get(TTR("Merge With Existing"), true);
@@ -2914,6 +2917,7 @@ void EditorNode::_dialog_action(String p_file) {
 			}
 
 		} break;
+#endif // GODEZ_2D_ONLY
 
 		case PROJECT_PACK_AS_ZIP: {
 			ProjectZIPPacker::pack_project_zip(p_file);
@@ -3159,6 +3163,7 @@ void EditorNode::push_item_no_inspector(Object *p_object) {
 }
 
 void EditorNode::save_default_environment() {
+#ifndef GODEZ_2D_ONLY
 	Ref<Environment> fallback = get_tree()->get_root()->get_world_3d()->get_fallback_environment();
 
 	if (fallback.is_valid() && fallback->get_path().is_resource_file()) {
@@ -3166,6 +3171,7 @@ void EditorNode::save_default_environment() {
 		_find_and_save_edited_subresources(fallback.ptr(), processed, 0);
 		save_resource_in_path(fallback, fallback->get_path());
 	}
+#endif // GODEZ_2D_ONLY
 }
 
 void EditorNode::hide_unused_editors(const Object *p_editing_owner) {
@@ -4288,6 +4294,7 @@ void EditorNode::_tool_menu_option(int p_idx) {
 }
 
 void EditorNode::_export_as_menu_option(int p_idx) {
+#ifndef GODEZ_2D_ONLY
 	if (p_idx == 0) { // MeshLibrary
 		current_menu_option = FILE_EXPORT_MESH_LIBRARY;
 
@@ -4306,7 +4313,9 @@ void EditorNode::_export_as_menu_option(int p_idx) {
 
 		file_export_lib->set_title(TTR("Export Mesh Library"));
 		file_export_lib->popup_file_dialog();
-	} else { // Custom menu options added by plugins
+	} else
+#endif // GODEZ_2D_ONLY
+	{ // Custom menu options added by plugins
 		if (export_as_menu->get_item_submenu(p_idx).is_empty()) { // If not a submenu
 			Callable callback = export_as_menu->get_item_metadata(p_idx);
 			Callable::CallError ce;
@@ -8857,6 +8866,7 @@ EditorNode::EditorNode() {
 		import_shader_file.instantiate();
 		ResourceFormatImporter::get_singleton()->add_importer(import_shader_file);
 
+#ifndef GODEZ_2D_ONLY
 		Ref<ResourceImporterOBJ> import_obj;
 		import_obj.instantiate();
 		ResourceFormatImporter::get_singleton()->add_importer(import_obj);
@@ -8888,6 +8898,7 @@ EditorNode::EditorNode() {
 			import_escn.instantiate();
 			ResourceImporterScene::add_scene_importer(import_escn);
 		}
+#endif // GODEZ_2D_ONLY
 
 		Ref<ResourceImporterBitMap> import_bitmap;
 		import_bitmap.instantiate();
@@ -8899,9 +8910,11 @@ EditorNode::EditorNode() {
 		eidp.instantiate();
 		EditorInspector::add_inspector_plugin(eidp);
 
+#ifndef GODEZ_2D_ONLY
 		Ref<EditorInspectorRootMotionPlugin> rmp;
 		rmp.instantiate();
 		EditorInspector::add_inspector_plugin(rmp);
+#endif // GODEZ_2D_ONLY
 
 		Ref<EditorInspectorParticleProcessMaterialPlugin> ppm;
 		ppm.instantiate();
@@ -9195,7 +9208,6 @@ EditorNode::EditorNode() {
 	scene_root->set_auto_translate_mode(AUTO_TRANSLATE_MODE_ALWAYS);
 	scene_root->set_translation_domain(StringName());
 	scene_root->set_embedding_subwindows(true);
-	scene_root->set_disable_3d(true);
 	scene_root->set_disable_input(true);
 	scene_root->set_as_audio_listener_2d(true);
 
@@ -9216,8 +9228,10 @@ EditorNode::EditorNode() {
 	project_settings_editor = memnew(ProjectSettingsEditor(&editor_data));
 	gui_base->add_child(project_settings_editor);
 
+#ifndef GODEZ_2D_ONLY
 	scene_import_settings = memnew(SceneImportSettingsDialog);
 	gui_base->add_child(scene_import_settings);
+#endif // GODEZ_2D_ONLY
 
 	audio_stream_import_settings = memnew(AudioStreamImportSettingsDialog);
 	gui_base->add_child(audio_stream_import_settings);
@@ -10015,7 +10029,9 @@ EditorNode::EditorNode() {
 EditorNode::~EditorNode() {
 	EditorInspector::cleanup_plugins();
 	EditorTranslationParser::get_singleton()->clean_parsers();
+#ifndef GODEZ_2D_ONLY
 	ResourceImporterScene::clean_up_importer_plugins();
+#endif // GODEZ_2D_ONLY
 	EditorContextMenuPluginManager::cleanup();
 
 	remove_print_handler(&print_handler);
