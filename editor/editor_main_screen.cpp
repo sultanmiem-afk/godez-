@@ -34,6 +34,7 @@
 #include "editor/docks/editor_dock.h"
 #include "editor/docks/editor_dock_manager.h"
 #include "editor/editor_node.h"
+#include "editor/script/script_editor.h"
 #include "editor/plugins/editor_plugin.h"
 #ifndef GODEZ_2D_ONLY
 #include "editor/scene/3d/node_3d_editor_plugin.h"
@@ -137,6 +138,15 @@ bool EditorMainScreen::can_switch_dock() const {
 	}
 	EditorDock *dock = get_dock(get_current_tab());
 	return dock->is_allow_switch_screen();
+}
+
+void EditorMainScreen::select_script_screen() {
+	for (int i = 0; i < get_tab_count(); i++) {
+		if (get_dock(i) == ScriptEditor::get_singleton()) {
+			set_current_tab(i);
+			return;
+		}
+	}
 }
 
 void EditorMainScreen::select_next() {
