@@ -1453,7 +1453,9 @@ ProjectManager::ProjectManager() {
 
 	// Turn off some servers we aren't going to be using in the Project Manager.
 	NavigationServer3D::get_singleton()->set_active(false);
+#ifndef PHYSICS_3D_DISABLED
 	PhysicsServer3D::get_singleton()->set_active(false);
+#endif // PHYSICS_3D_DISABLED
 	PhysicsServer2D::get_singleton()->set_active(false);
 
 	// Initialize settings.
