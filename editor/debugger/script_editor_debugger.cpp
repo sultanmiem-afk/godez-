@@ -55,13 +55,17 @@
 #include "editor/gui/editor_file_dialog.h"
 #include "editor/inspector/editor_property_name_processor.h"
 #include "editor/run/game_view_plugin.h"
+#ifndef GODEZ_2D_ONLY
 #include "editor/scene/3d/node_3d_editor_plugin.h"
 #include "editor/scene/3d/node_3d_editor_viewport.h"
+#endif
 #include "editor/scene/canvas_item_editor_plugin.h"
 #include "editor/settings/editor_settings.h"
 #include "editor/themes/editor_scale.h"
 #include "main/performance.h"
+#ifndef GODEZ_2D_ONLY
 #include "scene/3d/camera_3d.h"
+#endif
 #include "scene/debugger/scene_debugger_object.h"
 #include "scene/gui/button.h"
 #include "scene/gui/dialogs.h"
@@ -1199,6 +1203,7 @@ void ScriptEditorDebugger::_notification(int p_what) {
 						_put_msg("scene:transform_camera_2d", msg);
 					}
 
+#ifndef GODEZ_2D_ONLY
 					// Node3D Editor
 					{
 						Node3DEditorViewport *viewport = Node3DEditor::get_singleton()->get_last_used_viewport();
@@ -1216,6 +1221,7 @@ void ScriptEditorDebugger::_notification(int p_what) {
 						msg.push_back(cam->get_far());
 						_put_msg("scene:transform_camera_3d", msg);
 					}
+#endif
 				}
 
 				if (is_breaked() && can_request_idle_draw) {
