@@ -142,9 +142,9 @@
 #include "scene/resources/mesh_data_tool.h"
 #include "scene/resources/mesh_texture.h"
 #include "scene/resources/multimesh.h"
-#if !defined(NAVIGATION_2D_DISABLED) || !defined(NAVIGATION_3D_DISABLED)
+#ifndef NAVIGATION_3D_DISABLED
 #include "scene/resources/navigation_mesh.h"
-#endif // !defined(NAVIGATION_2D_DISABLED) || !defined(NAVIGATION_3D_DISABLED)
+#endif // NAVIGATION_3D_DISABLED
 #include "scene/resources/audio/audio_stream_generator.h"
 #include "scene/resources/dpi_texture.h"
 #include "scene/resources/packed_scene.h"
@@ -1072,9 +1072,9 @@ void register_scene_types() {
 
 #endif // _2D_DISABLED
 
-#if !defined(NAVIGATION_2D_DISABLED) || !defined(NAVIGATION_3D_DISABLED)
+#ifndef NAVIGATION_3D_DISABLED
 	GDREGISTER_CLASS(NavigationMesh);
-#endif // !defined(NAVIGATION_2D_DISABLED) || !defined(NAVIGATION_3D_DISABLED)
+#endif // NAVIGATION_3D_DISABLED
 
 #ifndef _2D_DISABLED
 
