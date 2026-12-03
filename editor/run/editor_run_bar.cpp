@@ -52,7 +52,7 @@
 #include "scene/gui/menu_button.h"
 #include "scene/gui/panel_container.h"
 #include "scene/main/scene_tree.h"
-#include "servers/display_server.h"
+#include "servers/display/display_server.h"
 
 #ifndef XR_DISABLED
 #include "servers/xr/xr_server.h"
