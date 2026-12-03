@@ -135,7 +135,9 @@ protected:
 
 public:
 	void popup_edit_settings();
+	#ifndef GODEZ_2D_ONLY
 	static void update_3d_navigation_preset();
+	#endif // GODEZ_2D_ONLY
 	void set_current_section(const String &p_section);
 	void set_advanced_mode_enabled(bool p_enabled);
 	static EditorSettingsDialog *get_singleton() { return singleton; }
