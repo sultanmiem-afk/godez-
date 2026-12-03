@@ -277,6 +277,7 @@ opts.Add("import_env_vars", "A comma-separated list of environment variables to 
 opts.Add(BoolVariable("disable_exceptions", "Force disabling exception handling code", True))
 opts.Add(BoolVariable("disable_2d", "Disable 2D nodes for a smaller executable", False))
 opts.Add(BoolVariable("disable_3d", "Disable 3D nodes for a smaller executable", False))
+opts.Add(BoolVariable("godez_2d_only", "Build the GODEZ editor without 3D features", False))
 opts.Add(BoolVariable("disable_advanced_gui", "Disable advanced GUI nodes and behaviors", False))
 opts.Add(BoolVariable("disable_physics_2d", "Disable 2D physics nodes and server", False))
 opts.Add(BoolVariable("disable_physics_3d", "Disable 3D physics nodes and server", False))
@@ -1067,6 +1068,13 @@ suffix += env.extra_suffix
 sys.path.remove(tmppath)
 sys.modules.pop("detect")
 
+if env["godez_2d_only"]:
+    env["disable_3d"] = True
+    env["disable_physics_3d"] = True
+    env["disable_navigation_3d"] = True
+    env["disable_xr"] = True
+    env.Append(CPPDEFINES=["GODEZ_2D_ONLY"])
+
 if env.editor_build:
     unsupported_opts = []
     for disable_opt in [
@@ -1078,6 +1086,8 @@ if env.editor_build:
         "disable_navigation_2d",
         "disable_navigation_3d",
     ]:
+        if env["godez_2d_only"] and disable_opt in ["disable_3d", "disable_physics_3d", "disable_navigation_3d"]:
+            continue
         if env[disable_opt]:
             unsupported_opts.append(disable_opt)
     if unsupported_opts != []:
