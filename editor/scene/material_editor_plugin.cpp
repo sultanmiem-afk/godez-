@@ -49,10 +49,12 @@
 #include "scene/resources/sky.h"
 #include "servers/rendering/rendering_server.h"
 
+#ifndef _3D_DISABLED
 // 3D.
 #include "scene/3d/camera_3d.h"
 #include "scene/3d/light_3d.h"
 #include "scene/3d/mesh_instance_3d.h"
+#endif
 
 Ref<ShaderMaterial> MaterialEditor::make_shader_material(const Ref<Material> &p_from, bool p_copy_params) {
 	ERR_FAIL_COND_V(p_from.is_null(), Ref<ShaderMaterial>());
@@ -83,6 +85,7 @@ Ref<ShaderMaterial> MaterialEditor::make_shader_material(const Ref<Material> &p_
 	return smat;
 }
 
+#ifndef _3D_DISABLED
 void MaterialEditor::gui_input(const Ref<InputEvent> &p_event) {
 	ERR_FAIL_COND(p_event.is_null());
 
@@ -111,9 +114,12 @@ void MaterialEditor::set_autohide_buttons(bool p_autohide) {
 	}
 }
 
+#endif // _3D_DISABLED
+
 void MaterialEditor::_update_theme_item_cache() {
 	Control::_update_theme_item_cache();
 
+	#ifndef _3D_DISABLED
 	theme_cache.light_1_icon = get_editor_theme_icon(SNAME("MaterialPreviewLight1"));
 	theme_cache.light_2_icon = get_editor_theme_icon(SNAME("MaterialPreviewLight2"));
 
@@ -122,11 +128,13 @@ void MaterialEditor::_update_theme_item_cache() {
 	theme_cache.quad_icon = get_editor_theme_icon(SNAME("MaterialPreviewQuad"));
 
 	theme_cache.checkerboard = get_editor_theme_icon(SNAME("Checkerboard"));
+	#endif
 }
 
 void MaterialEditor::_notification(int p_what) {
 	switch (p_what) {
 		case NOTIFICATION_THEME_CHANGED: {
+			#ifndef _3D_DISABLED
 			light_1_switch->set_button_icon(theme_cache.light_1_icon);
 			light_2_switch->set_button_icon(theme_cache.light_2_icon);
 
@@ -134,6 +142,7 @@ void MaterialEditor::_notification(int p_what) {
 			box_switch->set_button_icon(theme_cache.box_icon);
 			quad_switch->set_button_icon(theme_cache.quad_icon);
 
+			#endif
 			error_label->add_theme_color_override(SceneStringName(font_color), get_theme_color(SNAME("error_color"), EditorStringName(Editor)));
 		} break;
 
@@ -145,6 +154,7 @@ void MaterialEditor::_notification(int p_what) {
 			}
 		} break;
 
+		#ifndef _3D_DISABLED
 		case NOTIFICATION_MOUSE_ENTER: {
 			if (autohide_buttons) {
 				Shader::Mode mode = material.is_valid() ? material->get_shader_mode() : Shader::MODE_MAX;
@@ -159,9 +169,11 @@ void MaterialEditor::_notification(int p_what) {
 				layout_3d->hide();
 			}
 		} break;
+		#endif
 	}
 }
 
+#ifndef _3D_DISABLED
 void MaterialEditor::_set_rotation(real_t p_x_degrees, real_t p_y_degrees) {
 	rot.x = Math::deg_to_rad(p_x_degrees);
 	rot.y = Math::deg_to_rad(p_y_degrees);
@@ -261,6 +273,9 @@ void MaterialEditor::_on_quad_switch_pressed() {
 	EditorSettings::get_singleton()->set_project_metadata("inspector_options", "material_preview_mesh", "quad");
 }
 
+ #endif // _3D_DISABLED
+
+#ifndef _3D_DISABLED
 MaterialEditor::MaterialEditor() {
 	set_custom_minimum_size(Size2(1, 100) * EDSCALE);
 
@@ -446,6 +461,78 @@ MaterialEditor::MaterialEditor() {
 	EditorNode::get_singleton()->register_hdr_viewport(viewport);
 	EditorNode::get_singleton()->register_hdr_viewport(viewport_2d);
 }
+#else
+void MaterialEditor::gui_input(const Ref<InputEvent> &p_event) {
+}
+
+void MaterialEditor::_update_theme_item_cache() {
+	Control::_update_theme_item_cache();
+	theme_cache.checkerboard = get_editor_theme_icon(SNAME("Checkerboard"));
+}
+
+void MaterialEditor::_notification(int p_what) {
+	switch (p_what) {
+		case NOTIFICATION_DRAW: {
+			if (!is_unsupported_shader_mode) {
+				Size2 size = get_size();
+				draw_rect(Rect2(Point2(), size), Color(0, 0, 0, 1));
+				draw_texture_rect(theme_cache.checkerboard, Rect2(Point2(), size), true);
+			}
+		} break;
+		case NOTIFICATION_THEME_CHANGED: {
+			error_label->add_theme_color_override(SceneStringName(font_color), get_theme_color(SNAME("error_color"), EditorStringName(Editor)));
+		} break;
+	}
+}
+
+void MaterialEditor::edit(Ref<Material> p_material) {
+	material = p_material;
+	if (material.is_valid() && material->get_shader_mode() == Shader::MODE_CANVAS_ITEM) {
+		is_unsupported_shader_mode = false;
+		layout_error->hide();
+		layout_2d->show();
+		rect_instance->set_material(material);
+	} else {
+		is_unsupported_shader_mode = true;
+		layout_2d->hide();
+		layout_error->show();
+	}
+}
+
+MaterialEditor::MaterialEditor() {
+	set_custom_minimum_size(Size2(1, 100) * EDSCALE);
+	vc_2d = memnew(SubViewportContainer);
+	vc_2d->set_stretch(true);
+	add_child(vc_2d);
+	vc_2d->set_anchors_and_offsets_preset(PRESET_FULL_RECT);
+	viewport_2d = memnew(SubViewport);
+	vc_2d->add_child(viewport_2d);
+	viewport_2d->set_disable_input(true);
+	viewport_2d->set_transparent_background(true);
+	layout_2d = memnew(HBoxContainer);
+	layout_2d->set_alignment(BoxContainer::ALIGNMENT_CENTER);
+	viewport_2d->add_child(layout_2d);
+	layout_2d->set_anchors_and_offsets_preset(PRESET_FULL_RECT);
+	rect_instance = memnew(ColorRect);
+	layout_2d->add_child(rect_instance);
+	rect_instance->set_h_size_flags(SIZE_EXPAND_FILL);
+	rect_instance->set_v_size_flags(SIZE_EXPAND_FILL);
+	layout_2d->hide();
+	layout_error = memnew(VBoxContainer);
+	layout_error->set_alignment(BoxContainer::ALIGNMENT_CENTER);
+	layout_error->set_anchors_and_offsets_preset(PRESET_FULL_RECT);
+	error_label = memnew(Label);
+	error_label->set_focus_mode(FOCUS_ACCESSIBILITY);
+	error_label->set_text(TTR("Preview is not available for this shader mode."));
+	error_label->set_horizontal_alignment(HORIZONTAL_ALIGNMENT_CENTER);
+	error_label->set_vertical_alignment(VERTICAL_ALIGNMENT_CENTER);
+	error_label->set_autowrap_mode(TextServer::AUTOWRAP_WORD_SMART);
+	layout_error->add_child(error_label);
+	layout_error->hide();
+	add_child(layout_error);
+	EditorNode::get_singleton()->register_hdr_viewport(viewport_2d);
+}
+#endif // _3D_DISABLED
 
 ///////////////////////
 
@@ -466,7 +553,11 @@ void EditorInspectorPluginMaterial::parse_begin(Object *p_object) {
 	Ref<Material> m(material);
 
 	MaterialEditor *editor = memnew(MaterialEditor);
+	#ifndef _3D_DISABLED
 	editor->edit(m, env);
+	#else
+	editor->edit(m);
+	#endif
 	add_custom_control(editor);
 }
 
@@ -474,6 +565,7 @@ void EditorInspectorPluginMaterial::_undo_redo_inspector_callback(Object *p_undo
 	EditorUndoRedoManager *undo_redo = Object::cast_to<EditorUndoRedoManager>(p_undo_redo);
 	ERR_FAIL_NULL(undo_redo);
 
+	#ifndef _3D_DISABLED
 	// For BaseMaterial3D, if a roughness or metallic textures is being assigned to an empty slot,
 	// set the respective metallic or roughness factor to 1.0 as a convenience feature
 	BaseMaterial3D *base_material = Object::cast_to<StandardMaterial3D>(p_edited);
@@ -503,15 +595,18 @@ void EditorInspectorPluginMaterial::_undo_redo_inspector_callback(Object *p_undo
 			}
 		}
 	}
+	#endif // _3D_DISABLED
 }
 
 EditorInspectorPluginMaterial::EditorInspectorPluginMaterial() {
+	#ifndef _3D_DISABLED
 	env.instantiate();
 	Ref<Sky> sky = memnew(Sky());
 	env->set_sky(sky);
 	env->set_background(Environment::BG_COLOR);
 	env->set_ambient_source(Environment::AMBIENT_SOURCE_SKY);
 	env->set_reflection_source(Environment::REFLECTION_SOURCE_SKY);
+	#endif
 
 	EditorNode::get_editor_data().add_undo_redo_inspector_hook_callback(callable_mp(this, &EditorInspectorPluginMaterial::_undo_redo_inspector_callback));
 }
