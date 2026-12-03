@@ -22,6 +22,47 @@ permissions:
   contents: read
 
 jobs:
+  build-2d-editor:
+    name: Build and test GODEZ 2D editor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Install Linux build dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwayland-bin
+
+      - name: Setup Python and SCons
+        uses: ./.github/actions/godot-deps
+
+      - name: Compile GODEZ 2D editor
+        uses: ./.github/actions/godot-build
+        with:
+          platform: linuxbsd
+          target: editor
+          scons-flags: >-
+            godez_2d_only=yes
+            module_text_server_fb_enabled=yes
+
+      - name: Verify compiled editor
+        shell: bash
+        run: |
+          set -euo pipefail
+          BIN="$(find bin -maxdepth 1 -type f -name 'godot.linuxbsd.editor.*' -perm -u+x | head -n 1)"
+          if [ -z "$BIN" ]; then
+            echo "Could not find the compiled GODEZ editor."
+            ls -la bin/
+            exit 1
+          fi
+          echo "Testing: $BIN"
+          "$BIN" --version
+          "$BIN" --headless --test
+
   build-2d-template:
     name: Build and test 2D-only template
     runs-on: ubuntu-24.04
