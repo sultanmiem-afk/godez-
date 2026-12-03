@@ -49,18 +49,24 @@
 #include "editor/file_system/editor_file_system.h"
 #include "editor/gui/editor_bottom_panel.h"
 #include "editor/gui/editor_title_bar.h"
+#ifndef GODEZ_2D_ONLY
 #include "editor/import/3d/resource_importer_scene.h"
+#endif // GODEZ_2D_ONLY
 #include "editor/import/editor_import_plugin.h"
 #include "editor/inspector/editor_inspector.h"
 #include "editor/plugins/editor_plugin_list.h"
 #include "editor/plugins/editor_resource_conversion_plugin.h"
+#ifndef GODEZ_2D_ONLY
 #include "editor/scene/3d/node_3d_editor_plugin.h"
 #include "editor/scene/3d/node_3d_editor_viewport.h"
+#endif // GODEZ_2D_ONLY
 #include "editor/scene/canvas_item_editor_plugin.h"
 #include "editor/script/script_editor_plugin.h"
 #include "editor/settings/project_settings_editor.h"
 #include "editor/translations/editor_translation_parser.h"
+#ifndef GODEZ_2D_ONLY
 #include "scene/3d/camera_3d.h"
+#endif // GODEZ_2D_ONLY
 #include "scene/gui/popup_menu.h"
 
 void EditorPlugin::add_custom_type(const String &p_type, const String &p_base, const Ref<Script> &p_script, const Ref<Texture2D> &p_icon) {
@@ -147,6 +153,7 @@ void EditorPlugin::add_control_to_container(CustomControlContainer p_location, C
 			EditorNode::get_title_bar()->add_child(p_control);
 		} break;
 
+#ifndef GODEZ_2D_ONLY
 		case CONTAINER_SPATIAL_EDITOR_MENU: {
 			Node3DEditor::get_singleton()->add_control_to_menu_panel(p_control);
 
@@ -161,6 +168,7 @@ void EditorPlugin::add_control_to_container(CustomControlContainer p_location, C
 			Node3DEditor::get_singleton()->get_shader_split()->add_child(p_control);
 
 		} break;
+#endif // GODEZ_2D_ONLY
 		case CONTAINER_CANVAS_EDITOR_MENU: {
 			CanvasItemEditor::get_singleton()->add_control_to_menu_panel(p_control);
 
@@ -199,6 +207,7 @@ void EditorPlugin::remove_control_from_container(CustomControlContainer p_locati
 			EditorNode::get_title_bar()->remove_child(p_control);
 		} break;
 
+#ifndef GODEZ_2D_ONLY
 		case CONTAINER_SPATIAL_EDITOR_MENU: {
 			Node3DEditor::get_singleton()->remove_control_from_menu_panel(p_control);
 
@@ -213,6 +222,7 @@ void EditorPlugin::remove_control_from_container(CustomControlContainer p_locati
 			Node3DEditor::get_singleton()->get_shader_split()->remove_child(p_control);
 
 		} break;
+#endif // GODEZ_2D_ONLY
 		case CONTAINER_CANVAS_EDITOR_MENU: {
 			CanvasItemEditor::get_singleton()->remove_control_from_menu_panel(p_control);
 
@@ -305,8 +315,9 @@ void EditorPlugin::forward_canvas_force_draw_over_viewport(Control *p_overlay) {
 	GDVIRTUAL_CALL(_forward_canvas_force_draw_over_viewport, p_overlay);
 }
 
-// Updates the overlays of the 2D viewport or, if in 3D mode, of every 3D viewport.
+// Updates the overlays of the active 2D viewport (and 3D viewports in standard builds).
 int EditorPlugin::update_overlays() const {
+#ifndef GODEZ_2D_ONLY
 	if (Node3DEditor::get_singleton()->is_visible()) {
 		int count = 0;
 		for (uint32_t i = 0; i < Node3DEditor::VIEWPORTS_COUNT; i++) {
@@ -317,11 +328,10 @@ int EditorPlugin::update_overlays() const {
 			}
 		}
 		return count;
-	} else {
-		// This will update the normal viewport itself as well
-		CanvasItemEditor::get_singleton()->get_viewport_control()->queue_redraw();
-		return 1;
 	}
+#endif
+	CanvasItemEditor::get_singleton()->get_viewport_control()->queue_redraw();
+	return 1;
 }
 
 EditorPlugin::AfterGUIInput EditorPlugin::forward_3d_gui_input(Camera3D *p_camera, const Ref<InputEvent> &p_event) {
@@ -484,6 +494,7 @@ void EditorPlugin::remove_export_platform(const Ref<EditorExportPlatform> &p_pla
 	EditorExport::get_singleton()->remove_export_platform(p_platform);
 }
 
+#ifndef GODEZ_2D_ONLY
 void EditorPlugin::add_node_3d_gizmo_plugin(const Ref<EditorNode3DGizmoPlugin> &p_gizmo_plugin) {
 	ERR_FAIL_COND(p_gizmo_plugin.is_null());
 	Node3DEditor::get_singleton()->add_gizmo_plugin(p_gizmo_plugin);
@@ -511,6 +522,7 @@ void EditorPlugin::add_scene_post_import_plugin(const Ref<EditorScenePostImportP
 void EditorPlugin::remove_scene_post_import_plugin(const Ref<EditorScenePostImportPlugin> &p_plugin) {
 	ResourceImporterScene::remove_post_importer_plugin(p_plugin);
 }
+#endif // GODEZ_2D_ONLY
 
 void EditorPlugin::add_inspector_plugin(const Ref<EditorInspectorPlugin> &p_plugin) {
 	ERR_FAIL_COND(p_plugin.is_null());
@@ -684,12 +696,14 @@ void EditorPlugin::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("add_context_menu_plugin", "slot", "plugin"), &EditorPlugin::add_context_menu_plugin);
 	ClassDB::bind_method(D_METHOD("remove_context_menu_plugin", "plugin"), &EditorPlugin::remove_context_menu_plugin);
 
+#ifndef GODEZ_2D_ONLY
 	ClassDB::bind_method(D_METHOD("add_node_3d_gizmo_plugin", "plugin"), &EditorPlugin::add_node_3d_gizmo_plugin);
 	ClassDB::bind_method(D_METHOD("remove_node_3d_gizmo_plugin", "plugin"), &EditorPlugin::remove_node_3d_gizmo_plugin);
 	ClassDB::bind_method(D_METHOD("add_scene_format_importer_plugin", "scene_format_importer", "first_priority"), &EditorPlugin::add_scene_format_importer_plugin, DEFVAL(false));
 	ClassDB::bind_method(D_METHOD("remove_scene_format_importer_plugin", "scene_format_importer"), &EditorPlugin::remove_scene_format_importer_plugin);
 	ClassDB::bind_method(D_METHOD("add_scene_post_import_plugin", "scene_import_plugin", "first_priority"), &EditorPlugin::add_scene_post_import_plugin, DEFVAL(false));
 	ClassDB::bind_method(D_METHOD("remove_scene_post_import_plugin", "scene_import_plugin"), &EditorPlugin::remove_scene_post_import_plugin);
+#endif // GODEZ_2D_ONLY
 
 	ClassDB::bind_method(D_METHOD("get_editor_interface"), &EditorPlugin::get_editor_interface);
 	ClassDB::bind_method(D_METHOD("get_script_create_dialog"), &EditorPlugin::get_script_create_dialog);
