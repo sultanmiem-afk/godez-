@@ -5,4 +5,8 @@ Import("env")
 
 import editor.template_builders as build_template_gd
 
-env.CommandNoCache("templates.gen.h", Glob("*/*.gd"), env.Run(build_template_gd.make_templates))
+template_files = Glob("*/*.gd")
+if env["godez_2d_only"]:
+    template_files = [f for f in template_files if str(f).replace("\\", "/").split("/")[-2] != "CharacterBody3D"]
+
+env.CommandNoCache("templates.gen.h", template_files, env.Run(build_template_gd.make_templates))
