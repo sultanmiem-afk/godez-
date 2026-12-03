@@ -140,6 +140,65 @@ A device class is not considered validated merely because the editor launches; c
 - The editor remains usable in portrait and landscape orientations.
 - No fixed frame-rate promise is made; frame pacing is measured on real Android devices.
 
+## Clear actions and universal shortcuts
+
+GODEZ must make common actions visible without turning the whole editor into a wall of buttons. Every editor action should remain discoverable through a consistent shortcut system, while the main workspace shows only the actions relevant to the current context.
+
+### Always-visible quick actions
+
+Keep a compact, touch-friendly action bar with:
+- **Add**: add a node or resource appropriate to the current context.
+- **Select / Move**: return to the standard 2D selection and transform tool.
+- **Undo** and **Redo**.
+- **Save**.
+- **Run** and **Stop**.
+- **Import**: open the Android quick asset import flow on Android.
+- **Search actions**: open the command/shortcut search.
+
+Do not place every editor command on the main toolbar. Advanced actions remain available through contextual menus, the command search, or the relevant dock.
+
+### Universal command search
+
+Provide one searchable command palette that can find every registered editor action, including actions contributed by editor plugins when available.
+
+- Search by action name, common synonym, or shortcut.
+- Show the action's current keyboard shortcut beside its name.
+- Activating a result executes the same command as its existing menu item or shortcut; do not create duplicate implementations.
+- Group results by context (Scene, 2D Canvas, Nodes, Files, Animation, Audio, Project, Editor).
+- Include recent actions and user-pinned favorites near the top.
+- Support touch selection, hardware keyboard navigation, and an Escape/back action to close.
+- If a command is unavailable in the current context, explain why or show it disabled rather than silently omitting it.
+- Never advertise a command that the current 2D-only build cannot execute.
+
+### Shortcut coverage and customization
+
+- Every registered editor action must expose its shortcut, if one exists, in the command palette and the relevant menu or contextual action.
+- Actions without a default shortcut must still be searchable and may be assigned a user shortcut.
+- Preserve Godot's existing default keyboard mappings wherever possible; do not arbitrarily remap desktop workflows.
+- Provide a central **Editor > Shortcuts** settings page to search, assign, reset, and detect conflicting shortcuts.
+- Display shortcuts in menu labels and command search results when a hardware keyboard is connected.
+- On touchscreen-only devices, provide equivalent tappable quick actions and the searchable command palette; do not require a physical keyboard.
+- Support external keyboards and common modifier keys without changing text entry behavior in code editors or text fields.
+- Resolve conflicts explicitly and provide a clear reset-to-default action.
+
+### Contextual quick-action strip
+
+When an object, node, file, or animation is selected, show a small strip of relevant actions for that selection (for example rename, duplicate, delete, attach script, or open). The strip must:
+- Change with the current selection and active editor.
+- Use clear text labels or familiar icons with accessible tooltips.
+- Keep destructive actions visually separated and require confirmation where appropriate.
+- Never replace the full Inspector or remove advanced properties.
+- Remain collapsible so the 2D canvas keeps enough space.
+
+### Acceptance checks
+
+- A beginner can find a command by typing part of its name without knowing which menu contains it.
+- Every action registered by the editor or an enabled editor plugin is searchable; unavailable 3D-only commands are not exposed as working actions.
+- Existing keyboard shortcuts continue to work unless the user changes them.
+- Shortcut conflicts are detected before saving a new mapping.
+- Common actions can be completed by touch without opening deep menus.
+- The main toolbar remains compact and does not attempt to display every command at once.
+
 ## Android quick asset import
 
 The mobile editor should provide a prominent **Import / Restore files** action that opens Android's system Storage Access Framework picker instead of asking the user to leave GODEZ and manually move files with a separate file-manager app.
