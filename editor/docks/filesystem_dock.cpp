@@ -53,7 +53,9 @@
 #include "editor/gui/create_dialog.h"
 #include "editor/gui/directory_create_dialog.h"
 #include "editor/gui/editor_dir_dialog.h"
+#ifndef GODEZ_2D_ONLY
 #include "editor/import/3d/scene_import_settings.h"
+#endif // GODEZ_2D_ONLY
 #include "editor/inspector/editor_context_menu_plugin.h"
 #include "editor/inspector/editor_resource_preview.h"
 #include "editor/inspector/editor_resource_tooltip_plugins.h"
@@ -1363,6 +1365,7 @@ void FileSystemDock::_select_file(const String &p_path, bool p_select_in_favorit
 
 		String resource_type = ResourceLoader::get_resource_type(fpath);
 		if (resource_type == "PackedScene" || resource_type == "AnimationLibrary") {
+#ifndef GODEZ_2D_ONLY
 			bool is_imported = false;
 			{
 				List<String> importer_exts;
@@ -1378,7 +1381,9 @@ void FileSystemDock::_select_file(const String &p_path, bool p_select_in_favorit
 
 			if (is_imported) {
 				SceneImportSettingsDialog::get_singleton()->open_settings(p_path, resource_type);
-			} else {
+			} else
+#endif // GODEZ_2D_ONLY
+			{
 				EditorNode::get_singleton()->load_scene_or_resource(fpath);
 			}
 		} else if (ResourceLoader::is_imported(fpath)) {
