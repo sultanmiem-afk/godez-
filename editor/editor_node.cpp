@@ -9211,7 +9211,21 @@ EditorNode::EditorNode() {
 
 	editor_main_screen = memnew(EditorMainScreen);
 	srt->add_child(editor_main_screen);
-	title_bar->set_center_control(editor_main_screen->get_internal_container());
+
+	// Keep workspace tabs centered and provide a direct plus shortcut to Script.
+	HBoxContainer *workspace_tabs_container = memnew(HBoxContainer);
+	workspace_tabs_container->set_h_size_flags(Control::SIZE_SHRINK_CENTER);
+	workspace_tabs_container->add_child(editor_main_screen->get_internal_container());
+
+	Button *quick_script_button = memnew(Button);
+	quick_script_button->set_theme_type_variation("FlatMenuButton");
+	quick_script_button->set_button_icon(get_editor_theme_native_menu_icon(SNAME("Add"), false, DisplayServer::get_singleton()->is_dark_mode_supported() && DisplayServer::get_singleton()->is_dark_mode()));
+	quick_script_button->set_tooltip_text(TTRC("Open the Script workspace."));
+	const int quick_script_button_size = DisplayServer::get_singleton()->is_touchscreen_available() ? 56 : 40;
+	quick_script_button->set_custom_minimum_size(Size2(quick_script_button_size, quick_script_button_size) * EDSCALE);
+	quick_script_button->connect(SceneStringName(pressed), callable_mp(editor_main_screen, &EditorMainScreen::select_script_screen));
+	workspace_tabs_container->add_child(quick_script_button);
+	title_bar->set_center_control(workspace_tabs_container);
 
 	editor_dock_manager->register_dock_slot(editor_main_screen);
 
