@@ -5,6 +5,8 @@ on:
     branches:
       - godez-2d-foundation
     paths:
+      - ".gitignore"
+      - "misc/scripts/**"
       - "custom.py"
       - "SConstruct"
       - "core/**"
