@@ -52,6 +52,7 @@
 #include "scene/gui/menu_button.h"
 #include "scene/gui/panel_container.h"
 #include "scene/main/scene_tree.h"
+#include "servers/display_server.h"
 
 #ifndef XR_DISABLED
 #include "servers/xr/xr_server.h"
@@ -716,6 +717,19 @@ EditorRunBar::EditorRunBar() {
 	play_custom_scene_button->set_tooltip_text(TTRC("Play a custom scene."));
 	play_custom_scene_button->set_theme_type_variation("RunBarButton");
 	play_custom_scene_button->set_focus_mode(Control::FOCUS_ACCESSIBILITY);
+
+#ifdef GODEZ_2D_ONLY
+	// Larger, easier-to-hit run controls on touch devices.
+	if (DisplayServer::get_singleton()->is_touchscreen_available()) {
+		const Size2 touch_button_size = Size2(48, 48) * EDSCALE;
+		play_button->set_custom_minimum_size(Size2(64, 64) * EDSCALE);
+		play_button->set_expand_icon(true);
+		pause_button->set_custom_minimum_size(touch_button_size);
+		stop_button->set_custom_minimum_size(touch_button_size);
+		play_scene_button->set_custom_minimum_size(touch_button_size);
+		play_custom_scene_button->set_custom_minimum_size(touch_button_size);
+	}
+#endif
 
 	write_movie_panel = memnew(PanelContainer);
 	main_hbox->add_child(write_movie_panel);
