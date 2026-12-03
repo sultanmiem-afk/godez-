@@ -56,8 +56,10 @@
 #include "editor/gui/editor_file_dialog.h"
 #include "editor/gui/editor_spin_slider.h"
 #include "editor/gui/editor_toaster.h"
+#ifndef GODEZ_2D_ONLY
 #include "editor/import/3d/resource_importer_obj.h"
 #include "editor/import/3d/resource_importer_scene.h"
+#endif
 #include "editor/import/editor_import_plugin.h"
 #include "editor/import/resource_importer_bitmask.h"
 #include "editor/import/resource_importer_bmfont.h"
@@ -91,6 +93,7 @@
 #include "editor/scene/2d/scene_paint_2d_editor_plugin.h"
 #include "editor/scene/2d/skeleton_2d_editor_plugin.h"
 #include "editor/scene/2d/sprite_2d_editor_plugin.h"
+#ifndef GODEZ_2D_ONLY
 #include "editor/scene/3d/bone_map_editor_plugin.h"
 #include "editor/scene/3d/camera_3d_editor_plugin.h"
 #include "editor/scene/3d/gpu_particles_collision_sdf_editor_plugin.h"
@@ -107,6 +110,7 @@
 #include "editor/scene/3d/polygon_3d_editor_plugin.h"
 #include "editor/scene/3d/skeleton_3d_editor_plugin.h"
 #include "editor/scene/3d/voxel_gi_editor_plugin.h"
+#endif // GODEZ_2D_ONLY
 #include "editor/scene/curve_editor_plugin.h"
 #include "editor/scene/gradient_editor_plugin.h"
 #include "editor/scene/gui/control_editor_plugin.h"
@@ -121,7 +125,9 @@
 #include "editor/scene/sprite_frames_editor_plugin.h"
 #include "editor/scene/texture/bit_map_editor_plugin.h"
 #include "editor/scene/texture/gradient_texture_2d_editor_plugin.h"
+#ifndef GODEZ_2D_ONLY
 #include "editor/scene/texture/texture_3d_editor_plugin.h"
+#endif
 #include "editor/scene/texture/texture_editor_plugin.h"
 #include "editor/scene/texture/texture_layered_editor_plugin.h"
 #include "editor/scene/texture/texture_region_editor_plugin.h"
@@ -140,7 +146,9 @@
 
 #ifndef DISABLE_DEPRECATED
 #include "editor/scene/2d/parallax_background_editor_plugin.h"
+#ifndef GODEZ_2D_ONLY
 #include "editor/scene/3d/skeleton_ik_3d_editor_plugin.h"
+#endif
 #endif
 
 void register_editor_types() {
@@ -200,12 +208,14 @@ void register_editor_types() {
 	GDREGISTER_CLASS(EditorDebuggerPlugin);
 	GDREGISTER_ABSTRACT_CLASS(EditorDebuggerSession);
 
+#ifndef GODEZ_2D_ONLY
 	// 3D editor foundational classes.
 	GDREGISTER_CLASS(EditorNode3DGizmo);
 	GDREGISTER_CLASS(EditorNode3DGizmoPlugin);
 	GDREGISTER_CLASS(EditorSceneFormatImporter);
 	GDREGISTER_CLASS(EditorScenePostImportPlugin);
 	GDREGISTER_CLASS(EditorScenePostImport);
+#endif
 
 	// Required to document import options in the class reference.
 	GDREGISTER_CLASS(ResourceImporterBitMap);
@@ -216,8 +226,10 @@ void register_editor_types() {
 	GDREGISTER_CLASS(ResourceImporterImageFont);
 	GDREGISTER_CLASS(ResourceImporterSVG);
 	GDREGISTER_CLASS(ResourceImporterLayeredTexture);
+#ifndef GODEZ_2D_ONLY
 	GDREGISTER_CLASS(ResourceImporterOBJ);
 	GDREGISTER_CLASS(ResourceImporterScene);
+#endif
 	GDREGISTER_CLASS(ResourceImporterShaderFile);
 	GDREGISTER_CLASS(ResourceImporterTexture);
 	GDREGISTER_CLASS(ResourceImporterTextureAtlas);
@@ -247,7 +259,9 @@ void register_editor_types() {
 	EditorPlugins::add_by_type<SpriteFramesEditorPlugin>();
 	EditorPlugins::add_by_type<StyleBoxEditorPlugin>();
 	EditorPlugins::add_by_type<SubViewportPreviewEditorPlugin>();
+	#ifndef GODEZ_2D_ONLY
 	EditorPlugins::add_by_type<Texture3DEditorPlugin>();
+	#endif
 	EditorPlugins::add_by_type<TextureEditorPlugin>();
 	EditorPlugins::add_by_type<TextureLayeredEditorPlugin>();
 	EditorPlugins::add_by_type<TextureRegionEditorPlugin>();
@@ -274,6 +288,7 @@ void register_editor_types() {
 	EditorPlugins::add_by_type<ParallaxBackgroundEditorPlugin>();
 #endif
 
+#ifndef GODEZ_2D_ONLY
 	// 3D editor plugins.
 	EditorPlugins::add_by_type<BoneMapEditorPlugin>();
 	EditorPlugins::add_by_type<Camera3DEditorPlugin>();
@@ -295,6 +310,7 @@ void register_editor_types() {
 #ifndef DISABLE_DEPRECATED
 	EditorPlugins::add_by_type<SkeletonIK3DEditorPlugin>();
 #endif
+#endif // GODEZ_2D_ONLY
 
 	// For correct doc generation.
 	GLOBAL_DEF(PropertyInfo(Variant::STRING, "editor/run/main_run_args", PROPERTY_HINT_NONE, "monospace"), "");
@@ -323,7 +339,9 @@ void register_editor_types() {
 
 	if (RenderingServer::get_singleton()) {
 		// RenderingServer needs to exist for this to succeed.
+		#ifndef GODEZ_2D_ONLY
 		Texture3DEditor::init_shaders();
+		#endif
 		TextureLayeredEditor::init_shaders();
 		TexturePreview::init_shaders();
 	}
@@ -338,7 +356,9 @@ void register_editor_types() {
 void unregister_editor_types() {
 	OS::get_singleton()->benchmark_begin_measure("Editor", "Unregister Types");
 
+	#ifndef GODEZ_2D_ONLY
 	Texture3DEditor::finish_shaders();
+	#endif
 	TextureLayeredEditor::finish_shaders();
 	TexturePreview::finish_shaders();
 
