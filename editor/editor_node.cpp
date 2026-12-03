@@ -2194,6 +2194,19 @@ void EditorNode::_quick_script_menu_option(int p_option) {
 		case 2: {
 			ScriptEditor::get_singleton()->focus_editor();
 		} break;
+		case 3: {
+			if (SceneTreeDock::get_singleton()) {
+				SceneTreeDock::get_singleton()->popup_create_node_dialog();
+			}
+		} break;
+		case 4: {
+			_menu_option_confirm(SCENE_NEW_SCENE, false);
+		} break;
+		case 5: {
+			if (SceneTreeDock::get_singleton()) {
+				SceneTreeDock::get_singleton()->attach_script_to_selected(false);
+			}
+		} break;
 	}
 }
 
@@ -9247,6 +9260,10 @@ EditorNode::EditorNode() {
 	PopupMenu *quick_script_menu = quick_script_button->get_popup();
 	quick_script_menu->add_item(TTRC("Create Script..."), 0);
 	quick_script_menu->add_item(TTRC("Create Text File..."), 1);
+	quick_script_menu->add_separator();
+	quick_script_menu->add_item(TTRC("Add Node..."), 3);
+	quick_script_menu->add_item(TTRC("New Scene"), 4);
+	quick_script_menu->add_item(TTRC("Attach Script to Selected Node..."), 5);
 	quick_script_menu->add_separator();
 	quick_script_menu->add_item(TTRC("Open Script Workspace"), 2);
 	quick_script_menu->connect("id_pressed", callable_mp(this, &EditorNode::_quick_script_menu_option));
