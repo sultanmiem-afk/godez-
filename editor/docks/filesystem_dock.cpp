@@ -4619,6 +4619,18 @@ FileSystemDock::FileSystemDock() {
 	_set_current_path_line_edit_text(current_path);
 	toolbar_hbc->add_child(current_path_line_edit);
 
+	// GODEZ quick creation menu: reuse the FileSystemDock's native create actions.
+	quick_create_button = memnew(MenuButton);
+	quick_create_button->set_theme_type_variation("FlatMenuButton");
+	quick_create_button->set_button_icon(get_editor_theme_icon(SNAME("Add")));
+	quick_create_button->set_tooltip_text(TTRC("Create scenes, scripts, resources, text files, and folders."));
+	quick_create_button->set_accessibility_name(TTRC("Quick Create"));
+	const int quick_create_size = DisplayServer::get_singleton()->is_touchscreen_available() ? 56 : 40;
+	quick_create_button->set_custom_minimum_size(Size2(quick_create_size, quick_create_size) * EDSCALE);
+	_add_create_options(quick_create_button->get_popup(), current_path);
+	quick_create_button->get_popup()->connect(SceneStringName(id_pressed), callable_mp(this, &FileSystemDock::_tree_rmb_option));
+	toolbar_hbc->add_child(quick_create_button);
+
 	button_toggle_display_mode = memnew(Button);
 	button_toggle_display_mode->connect(SceneStringName(pressed), callable_mp(this, &FileSystemDock::_change_split_mode));
 	button_toggle_display_mode->set_focus_mode(FOCUS_ACCESSIBILITY);
