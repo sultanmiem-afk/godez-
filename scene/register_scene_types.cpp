@@ -142,9 +142,7 @@
 #include "scene/resources/mesh_data_tool.h"
 #include "scene/resources/mesh_texture.h"
 #include "scene/resources/multimesh.h"
-#ifndef NAVIGATION_3D_DISABLED
 #include "scene/resources/navigation_mesh.h"
-#endif // NAVIGATION_3D_DISABLED
 #include "scene/resources/audio/audio_stream_generator.h"
 #include "scene/resources/dpi_texture.h"
 #include "scene/resources/packed_scene.h"
@@ -1072,9 +1070,8 @@ void register_scene_types() {
 
 #endif // _2D_DISABLED
 
-#ifndef NAVIGATION_3D_DISABLED
+	// NavigationMesh is also the backing resource used by NavigationPolygon (2D).
 	GDREGISTER_CLASS(NavigationMesh);
-#endif // NAVIGATION_3D_DISABLED
 
 #ifndef _2D_DISABLED
 
