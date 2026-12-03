@@ -175,6 +175,10 @@ internal class GodotNativeBridge(private val godot: Godot) {
 		FilePicker.showFilePicker(godot.context, godot.getActivity(), currentDirectory, filename, fileMode, filters)
 	}
 
+	private fun showGodezImportPicker(folderMode: Boolean) {
+		FilePicker.showGodezImportPicker(godot.getActivity(), folderMode)
+	}
+
 	/**
 	 * This method shows a dialog with multiple buttons.
 	 *
