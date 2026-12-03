@@ -1,8 +1,12 @@
-# GODEZ 2D-only build defaults.
-# These SCons options exclude the engine's 3D nodes and 3D-specific systems
-# from compiled builds while preserving the 2D engine and editor.
-# Override from the SCons command line only when intentionally testing.
+# GODEZ build configuration.
+#
+# Godot does not allow disable_3d in editor builds. Keep the editor build
+# compatible with upstream defaults, and pass disable_3d=yes explicitly when
+# building GODEZ 2D export templates.
+#
+# Example:
+#   scons platform=linuxbsd target=template_debug disable_3d=yes
 
-disable_3d = True
-disable_physics_3d = True
-disable_navigation_3d = True
+disable_3d = False
+disable_physics_3d = False
+disable_navigation_3d = False
