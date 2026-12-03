@@ -9200,6 +9200,15 @@ EditorNode::EditorNode() {
 	scene_tabs->add_extra_button(distraction_free);
 	distraction_free->connect(SceneStringName(pressed), callable_mp(this, &EditorNode::_toggle_distraction_free_mode));
 
+	// Keep command search directly reachable without opening the main menu.
+	command_palette_button = memnew(Button);
+	command_palette_button->set_theme_type_variation("FlatMenuButton");
+	command_palette_button->set_button_icon(get_editor_theme_native_menu_icon(SNAME("Search"), false, DisplayServer::get_singleton()->is_dark_mode_supported() && DisplayServer::get_singleton()->is_dark_mode()));
+	command_palette_button->set_tooltip_text(TTRC("Search all editor commands and shortcuts."));
+	command_palette_button->set_custom_minimum_size(Size2(48, 48) * EDSCALE);
+	command_palette_button->connect(SceneStringName(pressed), callable_mp(this, &EditorNode::_open_command_palette));
+	scene_tabs->add_extra_button(command_palette_button);
+
 	editor_main_screen = memnew(EditorMainScreen);
 	srt->add_child(editor_main_screen);
 	title_bar->set_center_control(editor_main_screen->get_internal_container());
