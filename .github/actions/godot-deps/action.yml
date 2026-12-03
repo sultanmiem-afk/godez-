@@ -30,6 +30,7 @@ runs:
         # Python 3.14+ has `compression.zstd` in the standard library.
         python -m pip install scons==${{ inputs.scons-version }} "zstandard; python_version < '3.14'"
         scons --version
+        python -c "import sysconfig; print(sysconfig.get_path('scripts'))" >> "$GITHUB_PATH"
 
     - name: Setup problem matchers
       shell: bash
