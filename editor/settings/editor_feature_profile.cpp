@@ -45,7 +45,9 @@
 #include "scene/gui/separator.h"
 
 const char *EditorFeatureProfile::feature_names[FEATURE_MAX] = {
+#ifndef GODEZ_2D_ONLY
 	TTRC("3D Editor"),
+#endif // GODEZ_2D_ONLY
 	TTRC("Script Editor"),
 	TTRC("Asset Store"),
 	TTRC("Scene Tree Editing"),
@@ -61,7 +63,9 @@ const char *EditorFeatureProfile::feature_names[FEATURE_MAX] = {
 };
 
 const char *EditorFeatureProfile::feature_descriptions[FEATURE_MAX] = {
+#ifndef GODEZ_2D_ONLY
 	TTRC("Allows to view and edit 3D scenes."),
+#endif // GODEZ_2D_ONLY
 	TTRC("Allows to edit scripts using the integrated script editor."),
 	TTRC("Provides built-in access to the Asset Store."),
 	TTRC("Allows editing the node hierarchy in the Scene dock."),
@@ -77,7 +81,9 @@ const char *EditorFeatureProfile::feature_descriptions[FEATURE_MAX] = {
 };
 
 const char *EditorFeatureProfile::feature_identifiers[FEATURE_MAX] = {
+#ifndef GODEZ_2D_ONLY
 	"3d",
+#endif // GODEZ_2D_ONLY
 	"script",
 	"asset_lib",
 	"scene_tree",
