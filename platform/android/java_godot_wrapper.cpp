@@ -66,6 +66,7 @@ GodotJavaWrapper::GodotJavaWrapper(JNIEnv *p_env, jobject p_godot_native_bridge)
 	_show_dialog = p_env->GetMethodID(godot_native_bridge_class, "showDialog", "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V");
 	_show_input_dialog = p_env->GetMethodID(godot_native_bridge_class, "showInputDialog", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V");
 	_show_file_picker = p_env->GetMethodID(godot_native_bridge_class, "showFilePicker", "(Ljava/lang/String;Ljava/lang/String;I[Ljava/lang/String;)V");
+	_show_godez_import_picker = p_env->GetMethodID(godot_native_bridge_class, "showGodezImportPicker", "(Z)V");
 	_request_permission = p_env->GetMethodID(godot_native_bridge_class, "requestPermission", "(Ljava/lang/String;)Z");
 	_request_permissions = p_env->GetMethodID(godot_native_bridge_class, "requestPermissions", "()Z");
 	_get_granted_permissions = p_env->GetMethodID(godot_native_bridge_class, "getGrantedPermissions", "()[Ljava/lang/String;");
@@ -387,6 +388,16 @@ Error GodotJavaWrapper::show_file_picker(const String &p_current_directory, cons
 	} else {
 		return ERR_UNCONFIGURED;
 	}
+}
+
+Error GodotJavaWrapper::show_godez_import_picker(bool p_folder_mode) {
+	if (_show_godez_import_picker) {
+		JNIEnv *env = get_jni_env();
+		ERR_FAIL_NULL_V(env, ERR_UNCONFIGURED);
+		env->CallVoidMethod(godot_native_bridge, _show_godez_import_picker, p_folder_mode);
+		return OK;
+	}
+	return ERR_UNCONFIGURED;
 }
 
 bool GodotJavaWrapper::request_permission(const String &p_name) {
