@@ -52,6 +52,7 @@ import java.io.File
 internal class FilePicker {
 	companion object {
 		private const val FILE_PICKER_REQUEST = 1000
+		private const val GODEZ_IMPORT_REQUEST = 1001
 		private val TAG = FilePicker::class.java.simpleName
 
 		// Constants for fileMode values
@@ -70,6 +71,51 @@ internal class FilePicker {
 		 * @param data The intent data containing the selected file(s) or directory.
 		 */
 		fun handleActivityResult(context: Context, requestCode: Int, resultCode: Int, data: Intent?) {
+			if (requestCode == GODEZ_IMPORT_REQUEST) {
+				if (resultCode != Activity.RESULT_OK) {
+					GodotLib.godezImportCallback(false, 0, 0, 0, 0L)
+					return
+				}
+
+				val selectedUris = mutableListOf<Uri>()
+				val clipData = data?.clipData
+				if (clipData != null) {
+					for (i in 0 until clipData.itemCount) {
+						clipData.getItemAt(i).uri?.let { selectedUris.add(it) }
+					}
+				} else {
+					data?.data?.let { selectedUris.add(it) }
+				}
+
+				if (selectedUris.isEmpty()) {
+					GodotLib.godezImportCallback(false, 0, 0, 0, 0L)
+					return
+				}
+
+				val grantFlags = (data?.flags ?: 0) and Intent.FLAG_GRANT_READ_URI_PERMISSION
+				for (uri in selectedUris) {
+					try {
+						context.contentResolver.takePersistableUriPermission(uri, grantFlags)
+					} catch (e: SecurityException) {
+						Log.w(TAG, "Unable to persist GODEZ import access: $uri", e)
+					} catch (e: IllegalArgumentException) {
+						Log.d(TAG, "GODEZ import provider does not support persistable access: $uri", e)
+					}
+				}
+
+				Thread {
+					try {
+						val result = GodezSafImporter(context, File(GodotLib.getProjectResourceDir()))
+							.import(selectedUris.map { it.toString() }.toTypedArray())
+						GodotLib.godezImportCallback(true, result.copiedFiles, result.skippedFiles, result.failedFiles, result.copiedBytes)
+					} catch (e: Exception) {
+						Log.e(TAG, "GODEZ project import failed", e)
+						GodotLib.godezImportCallback(false, 0, 0, selectedUris.size, 0L)
+					}
+				}.start()
+				return
+			}
+
 			if (requestCode == FILE_PICKER_REQUEST) {
 				if (resultCode == Activity.RESULT_CANCELED) {
 					Log.d(TAG, "File picker canceled")
@@ -127,6 +173,24 @@ internal class FilePicker {
 		 * @param fileMode The mode to operate in, specifying open, save, or directory select.
 		 * @param filters Array of MIME types to filter file selection.
 		 */
+		/**
+		 * Opens a dedicated SAF picker for importing files or a complete folder into GODEZ.
+		 * This uses its own request code and never invokes Godot's regular file picker callback.
+		 */
+		fun showGodezImportPicker(activity: Activity?, folderMode: Boolean) {
+			val intent = if (folderMode) {
+				Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+			} else {
+				Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+					type = "*/*"
+					addCategory(Intent.CATEGORY_OPENABLE)
+					putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+				}
+			}
+			intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+			activity?.startActivityForResult(intent, GODEZ_IMPORT_REQUEST)
+		}
+
 		fun showFilePicker(context: Context, activity: Activity?, currentDirectory: String, filename: String, fileMode: Int, filters: Array<String>) {
 			val intent = when (fileMode) {
 				FILE_MODE_OPEN_DIR -> Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
