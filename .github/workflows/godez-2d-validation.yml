@@ -93,7 +93,7 @@ jobs:
               print("GODEZ 2D smoke test passed.")
               quit(0)
           EOF
-          "$BIN" --headless --path "$SMOKE_DIR" --script check.gd
+          "$BIN" --headless --path "$SMOKE_DIR" --script res://check.gd
           "$BIN" --version
           "$BIN" --headless --test
 
