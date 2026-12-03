@@ -2,22 +2,11 @@
 pluginManagement {
     apply from: 'app/config.gradle'
 
-    // Resolve the Nexus publishing plugin directly to its implementation module.
-    // This avoids relying on the plugin marker artifact during CI Android builds.
-    resolutionStrategy {
-        eachPlugin {
-            if (requested.id.id == 'io.github.gradle-nexus.publish-plugin') {
-                useModule("io.github.gradle-nexus:publish-plugin:1.3.0")
-            }
-        }
-    }
-
     plugins {
         id 'com.android.application' version versions.androidGradlePlugin
         id 'com.android.library' version versions.androidGradlePlugin
         id 'com.android.asset-pack' version versions.androidGradlePlugin
         id 'org.jetbrains.kotlin.android' version versions.kotlinVersion
-        id 'io.github.gradle-nexus.publish-plugin' version versions.nexusPublishVersion
         id 'com.android.test' version versions.androidGradlePlugin
         id 'com.android.fused-library' version versions.androidGradlePlugin
     }
