@@ -126,9 +126,8 @@ void MaterialEditor::_update_theme_item_cache() {
 	theme_cache.sphere_icon = get_editor_theme_icon(SNAME("MaterialPreviewSphere"));
 	theme_cache.box_icon = get_editor_theme_icon(SNAME("MaterialPreviewCube"));
 	theme_cache.quad_icon = get_editor_theme_icon(SNAME("MaterialPreviewQuad"));
-
-	theme_cache.checkerboard = get_editor_theme_icon(SNAME("Checkerboard"));
 	#endif
+	theme_cache.checkerboard = get_editor_theme_icon(SNAME("Checkerboard"));
 }
 
 void MaterialEditor::_notification(int p_what) {
@@ -463,26 +462,6 @@ MaterialEditor::MaterialEditor() {
 }
 #else
 void MaterialEditor::gui_input(const Ref<InputEvent> &p_event) {
-}
-
-void MaterialEditor::_update_theme_item_cache() {
-	Control::_update_theme_item_cache();
-	theme_cache.checkerboard = get_editor_theme_icon(SNAME("Checkerboard"));
-}
-
-void MaterialEditor::_notification(int p_what) {
-	switch (p_what) {
-		case NOTIFICATION_DRAW: {
-			if (!is_unsupported_shader_mode) {
-				Size2 size = get_size();
-				draw_rect(Rect2(Point2(), size), Color(0, 0, 0, 1));
-				draw_texture_rect(theme_cache.checkerboard, Rect2(Point2(), size), true);
-			}
-		} break;
-		case NOTIFICATION_THEME_CHANGED: {
-			error_label->add_theme_color_override(SceneStringName(font_color), get_theme_color(SNAME("error_color"), EditorStringName(Editor)));
-		} break;
-	}
 }
 
 void MaterialEditor::edit(Ref<Material> p_material) {
