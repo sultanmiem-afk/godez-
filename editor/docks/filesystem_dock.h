@@ -166,6 +166,7 @@ private:
 	HashSet<String> favorites;
 
 	Button *button_toggle_display_mode = nullptr;
+	MenuButton *quick_create_button = nullptr;
 	Button *button_file_list_display_mode = nullptr;
 	Button *button_hist_next = nullptr;
 	Button *button_hist_prev = nullptr;
