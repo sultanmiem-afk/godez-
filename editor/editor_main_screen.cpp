@@ -35,7 +35,9 @@
 #include "editor/docks/editor_dock_manager.h"
 #include "editor/editor_node.h"
 #include "editor/plugins/editor_plugin.h"
+#ifndef GODEZ_2D_ONLY
 #include "editor/scene/3d/node_3d_editor_plugin.h"
+#endif
 #include "editor/settings/editor_settings.h"
 #include "editor/themes/editor_scale.h"
 
@@ -99,6 +101,7 @@ void EditorMainScreen::_notification(int p_what) {
 		case NOTIFICATION_READY: {
 			set_popup(nullptr);
 
+#ifndef GODEZ_2D_ONLY
 			for (int i = 0; i < get_tab_count(); i++) {
 				EditorDock *dock = get_dock(i);
 				if (dock == Node3DEditor::get_singleton()) {
@@ -106,6 +109,7 @@ void EditorMainScreen::_notification(int p_what) {
 					break;
 				}
 			}
+#endif
 		} break;
 	}
 }
