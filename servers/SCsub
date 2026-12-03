@@ -19,7 +19,8 @@ SConscript("physics_2d/SCsub")
 if not env["godez_2d_only"]:
     SConscript("navigation_3d/SCsub")
     SConscript("physics_3d/SCsub")
-SConscript("xr/SCsub")
+if not env["godez_2d_only"] and not env["disable_xr"]:
+    SConscript("xr/SCsub")
 
 lib = env.add_library("servers", env.servers_sources)
 
