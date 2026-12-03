@@ -2747,7 +2747,11 @@ void VisualShaderEditor::_clear_preview_param() {
 }
 
 void VisualShaderEditor::_update_preview_parameter_list() {
+#ifndef _3D_DISABLED
 	material_editor->edit(preview_material.ptr(), preview_environment);
+#else
+	material_editor->edit(preview_material.ptr());
+#endif
 
 	List<PropertyInfo> properties;
 	RenderingServer::get_singleton()->get_shader_parameter_list(visual_shader->get_rid(), &properties);
