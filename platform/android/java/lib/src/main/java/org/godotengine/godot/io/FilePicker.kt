@@ -79,20 +79,33 @@ internal class FilePicker {
 				if (resultCode == Activity.RESULT_OK) {
 					val selectedFiles: MutableList<String> = mutableListOf()
 					val clipData = data?.clipData
+					val resultIntent = data
+					val grantFlags = (resultIntent?.flags ?: 0) and
+						(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+					val persistableFlags = grantFlags and Intent.FLAG_GRANT_READ_URI_PERMISSION
+
+					fun addSelectedUri(uri: Uri?) {
+						uri ?: return
+						// Keep SAF access after the picker activity closes. This is required
+						// for delayed imports and directory traversal in the editor.
+						try {
+							context.contentResolver.takePersistableUriPermission(uri, persistableFlags)
+						} catch (e: SecurityException) {
+							Log.w(TAG, "Unable to persist access to selected URI: $uri", e)
+						} catch (e: IllegalArgumentException) {
+							// Some document providers do not offer persistable grants.
+							Log.d(TAG, "Selected URI does not support persistable access: $uri", e)
+						}
+						selectedFiles.add(uri.toString())
+					}
 
 					if (clipData != null) {
 						// Handle multiple file selection.
 						for (i in 0 until clipData.itemCount) {
-							val uri = clipData.getItemAt(i).uri
-							uri?.let {
-								selectedFiles.add(it.toString())
-							}
+							addSelectedUri(clipData.getItemAt(i).uri)
 						}
 					} else {
-						val uri: Uri? = data?.data
-						uri?.let {
-							selectedFiles.add(it.toString())
-						}
+						addSelectedUri(resultIntent?.data)
 					}
 					if (selectedFiles.isNotEmpty()) {
 						GodotLib.filePickerCallback(true, selectedFiles.toTypedArray())
