@@ -70,6 +70,7 @@
 #include "editor/editor_interface.h"
 #include "editor/editor_log.h"
 #include "editor/editor_main_screen.h"
+#include "editor/script/script_editor_plugin.h"
 #include "editor/editor_string_names.h"
 #include "editor/editor_undo_redo_manager.h"
 #include "editor/export/dedicated_server_export_plugin.h"
@@ -2173,6 +2174,26 @@ void EditorNode::clear_node_reference(Ref<Resource> p_res) {
 	List<Node *> *node_list = resource_count.getptr(p_res);
 	if (node_list != nullptr) {
 		node_list->clear();
+	}
+}
+
+void EditorNode::_quick_script_menu_option(int p_option) {
+	if (ScriptEditor::get_singleton() == nullptr || editor_main_screen == nullptr) {
+		return;
+	}
+
+	editor_main_screen->select_script_screen();
+
+	switch (p_option) {
+		case 0: {
+			ScriptEditor::get_singleton()->open_script_create_dialog("Node", "res://");
+		} break;
+		case 1: {
+			ScriptEditor::get_singleton()->open_text_file_create_dialog("res://");
+		} break;
+		case 2: {
+			ScriptEditor::get_singleton()->focus_editor();
+		} break;
 	}
 }
 
@@ -9217,13 +9238,18 @@ EditorNode::EditorNode() {
 	workspace_tabs_container->set_h_size_flags(Control::SIZE_SHRINK_CENTER);
 	workspace_tabs_container->add_child(editor_main_screen->get_internal_container());
 
-	Button *quick_script_button = memnew(Button);
+	MenuButton *quick_script_button = memnew(MenuButton);
 	quick_script_button->set_theme_type_variation("FlatMenuButton");
 	quick_script_button->set_button_icon(get_editor_theme_native_menu_icon(SNAME("Add"), false, DisplayServer::get_singleton()->is_dark_mode_supported() && DisplayServer::get_singleton()->is_dark_mode()));
-	quick_script_button->set_tooltip_text(TTRC("Open the Script workspace."));
+	quick_script_button->set_tooltip_text(TTRC("Create scripts and open script tools."));
 	const int quick_script_button_size = DisplayServer::get_singleton()->is_touchscreen_available() ? 56 : 40;
 	quick_script_button->set_custom_minimum_size(Size2(quick_script_button_size, quick_script_button_size) * EDSCALE);
-	quick_script_button->connect(SceneStringName(pressed), callable_mp(editor_main_screen, &EditorMainScreen::select_script_screen));
+	PopupMenu *quick_script_menu = quick_script_button->get_popup();
+	quick_script_menu->add_item(TTRC("Create Script..."), 0);
+	quick_script_menu->add_item(TTRC("Create Text File..."), 1);
+	quick_script_menu->add_separator();
+	quick_script_menu->add_item(TTRC("Open Script Workspace"), 2);
+	quick_script_menu->connect("id_pressed", callable_mp(this, &EditorNode::_quick_script_menu_option));
 	workspace_tabs_container->add_child(quick_script_button);
 	title_bar->set_center_control(workspace_tabs_container);
 
