@@ -31,6 +31,6 @@ env.Depends(scene_obj, thirdparty_obj)
 
 if not env["disable_2d"]:
     SConscript("2d/SCsub")
-if not env["disable_3d"]:
+if not env["godez_2d_only"] and not env["disable_3d"]:
     SConscript("3d/SCsub")
 SConscript("audio/SCsub")
