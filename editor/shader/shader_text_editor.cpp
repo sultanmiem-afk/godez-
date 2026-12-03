@@ -271,7 +271,9 @@ TextShaderPreview::TextShaderPreview() {
 
 	surface = memnew(MaterialEditor);
 	surface->set_mouse_filter(Control::MOUSE_FILTER_PASS);
+#ifndef _3D_DISABLED
 	surface->set_autohide_buttons(true);
+#endif
 	surface_container->add_child(surface);
 
 	// Error
@@ -566,7 +568,11 @@ void TextShaderPreview::_reset_shader_parameters(Ref<ShaderMaterial> &p_target) 
 }
 
 void TextShaderPreview::_show_error(const String &p_error) {
+#ifndef _3D_DISABLED
 	surface->edit(Ref<Material>(), env);
+#else
+	surface->edit(Ref<Material>());
+#endif
 	error_label->set_text(p_error);
 	surface_container->hide();
 	error_container->show();
@@ -725,7 +731,11 @@ void TextShaderPreview::set_shader_code(const String &p_code, int p_line, bool p
 
 	error_container->hide();
 	surface_container->show();
+#ifndef _3D_DISABLED
 	surface->edit(shader_material.ptr(), env);
+#else
+	surface->edit(shader_material.ptr());
+#endif
 	surface->show(); // Edit may have called hide() earlier on failed compilation.
 }
 
