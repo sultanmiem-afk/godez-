@@ -1,0 +1,65 @@
+name: GODEZ 2D Validation
+
+on:
+  push:
+    branches:
+      - godez-2d-foundation
+    paths:
+      - "custom.py"
+      - "SConstruct"
+      - "core/**"
+      - "servers/**"
+      - "scene/**"
+      - "drivers/**"
+      - "modules/**"
+      - "platform/**"
+      - ".github/workflows/godez-2d-validation.yml"
+      - ".github/actions/godot-build/**"
+      - ".github/actions/godot-deps/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-2d-template:
+    name: Build and test 2D-only template
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Install Linux build dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwayland-bin
+
+      - name: Setup Python and SCons
+        uses: ./.github/actions/godot-deps
+
+      - name: Compile GODEZ 2D template
+        uses: ./.github/actions/godot-build
+        with:
+          platform: linuxbsd
+          target: template_debug
+          scons-flags: >-
+            disable_3d=yes
+            tests=yes
+            module_text_server_fb_enabled=yes
+
+      - name: Verify compiled template
+        shell: bash
+        run: |
+          set -euo pipefail
+          BIN="$(find bin -maxdepth 1 -type f -name 'godot.linuxbsd.template_debug.*' -perm -u+x | head -n 1)"
+          if [ -z "$BIN" ]; then
+            echo "Could not find the compiled GODEZ template."
+            ls -la bin/
+            exit 1
+          fi
+          echo "Testing: $BIN"
+          "$BIN" --version
+          "$BIN" --headless --test
