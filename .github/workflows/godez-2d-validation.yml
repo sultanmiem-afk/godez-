@@ -77,6 +77,7 @@ jobs:
           target: editor
           scons-flags: >-
             godez_2d_only=yes
+            cppdefines=GODEZ_2D_ONLY
             disable_path_overrides=no
             module_text_server_fb_enabled=yes
 
@@ -149,6 +150,7 @@ jobs:
           target: template_debug
           scons-flags: >-
             godez_2d_only=yes
+            cppdefines=GODEZ_2D_ONLY
             disable_path_overrides=no
             tests=yes
             module_text_server_fb_enabled=yes
@@ -242,6 +244,7 @@ jobs:
           target: editor
           scons-flags: >-
             godez_2d_only=yes
+            cppdefines=GODEZ_2D_ONLY
             disable_path_overrides=no
             arch=arm64
             production=yes
