@@ -77,6 +77,7 @@ public:
 
 	void select_next();
 	void select_prev();
+	void select_script_screen();
 
 	EditorMainScreen();
 };
