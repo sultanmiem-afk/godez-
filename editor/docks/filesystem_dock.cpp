@@ -2987,7 +2987,9 @@ void FileSystemDock::_godez_import_option(int p_option) {
 
 void FileSystemDock::_godez_import_completed(bool p_ok, int p_copied, int p_skipped, int p_failed, int64_t p_copied_bytes) {
 	if (!p_ok) {
-		EditorNode::get_singleton()->show_warning(TTR("Import was canceled or could not be completed."));
+		if (p_failed > 0) {
+			EditorNode::get_singleton()->show_warning(TTR("Import could not be completed. Check that the selected files are still accessible."));
+		}
 		return;
 	}
 	if (p_copied > 0) {
