@@ -139,8 +139,14 @@ internal class FilePicker {
 			} else {
 				Log.d(TAG, "Error cannot set initial directory")
 			}
+			// Request persistable SAF access so selected documents and folders can be imported
+			// after the picker activity returns. Providers may still decline persistable grants.
+			intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+			if (fileMode == FILE_MODE_SAVE_FILE) {
+			\tintent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+			}
 			if (fileMode == FILE_MODE_OPEN_FILES) {
-				intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true) // Set multi select for FILE_MODE_OPEN_FILES
+			\tintent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true) // Set multi select for FILE_MODE_OPEN_FILES
 			} else if (fileMode == FILE_MODE_SAVE_FILE) {
 				intent.putExtra(Intent.EXTRA_TITLE, filename) // Set filename for FILE_MODE_SAVE_FILE
 			}
