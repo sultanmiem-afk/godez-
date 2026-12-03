@@ -71,11 +71,19 @@ void SceneCreateDialog::config(const String &p_dir, const String &p_scene_name) 
 	callable_mp((Control *)scene_name_edit, &Control::grab_focus).call_deferred(false);
 	validation_panel->update();
 
+#ifdef GODEZ_2D_ONLY
+	// GODEZ has no 3D scene mode; keep scene creation on the 2D path.
+	node_type_3d->hide();
+	if (node_type_3d->is_pressed()) {
+		node_type_2d->set_pressed(true);
+	}
+#else
 	Ref<EditorFeatureProfile> profile = EditorFeatureProfileManager::get_singleton()->get_current_profile();
 	node_type_3d->set_visible(profile.is_null() || !profile->is_feature_disabled(EditorFeatureProfile::FEATURE_3D));
 	if (!node_type_3d->is_visible() && node_type_3d->is_pressed()) {
 		node_type_2d->set_pressed(true);
 	}
+#endif // GODEZ_2D_ONLY
 }
 
 void SceneCreateDialog::accept_create() {
