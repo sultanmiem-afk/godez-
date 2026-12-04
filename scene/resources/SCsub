@@ -31,7 +31,8 @@ env.Depends(scene_obj, thirdparty_obj)
 
 if not env["disable_2d"]:
     SConscript("2d/SCsub")
-# Keep shared 3D resource implementations linkable for editor code paths.
-# 3D resources remain unregistered in GODEZ 2D-only builds.
-SConscript("3d/SCsub")
+# Keep shared 3D resource implementations linkable for GODEZ editor code paths.
+# Other disable_3d builds continue to omit the 3D resource sources.
+if env["godez_2d_only"] or not env["disable_3d"]:
+    SConscript("3d/SCsub")
 SConscript("audio/SCsub")
