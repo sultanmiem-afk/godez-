@@ -45,7 +45,10 @@
 #include "editor/editor_undo_redo_manager.h"
 #include "editor/file_system/editor_file_system.h"
 #include "editor/gui/filter_line_edit.h"
+#ifndef GODEZ_2D_ONLY
 #include "editor/scene/3d/node_3d_editor_plugin.h"
+#endif // GODEZ_2D_ONLY
+#include "scene/3d/node_3d.h"
 #include "editor/scene/canvas_item_editor_plugin.h"
 #include "editor/script/script_editor_plugin.h"
 #include "editor/settings/editor_settings.h"
@@ -78,12 +81,12 @@ PackedStringArray SceneTreeEditor::_get_node_configuration_warnings(Node *p_node
 				warnings.append(TTR("The root node of a scene is recommended to not be transformed, since instances of the scene will usually override this. Reset the transform and reload the scene to remove this warning."));
 			}
 		}
+#ifndef GODEZ_2D_ONLY
 		Node3D *node_3d = Object::cast_to<Node3D>(p_node);
-		if (node_3d) {
-			if (!node_3d->get_position().is_zero_approx()) {
-				warnings.append(TTR("The root node of a scene is recommended to not be transformed, since instances of the scene will usually override this. Reset the transform and reload the scene to remove this warning."));
-			}
+		if (node_3d && !node_3d->get_position().is_zero_approx()) {
+			warnings.append(TTR("The root node of a scene is recommended to not be transformed, since instances of the scene will usually override this. Reset the transform and reload the scene to remove this warning."));
 		}
+#endif // GODEZ_2D_ONLY
 	}
 	return warnings;
 }
@@ -237,6 +240,7 @@ void SceneTreeEditor::_cell_button_pressed(Object *p_item, int p_column, int p_i
 		if (Object::cast_to<CanvasItem>(n)) {
 			undo_redo->add_do_method(CanvasItemEditor::get_singleton(), "emit_signal", "item_lock_status_changed");
 			undo_redo->add_undo_method(CanvasItemEditor::get_singleton(), "emit_signal", "item_lock_status_changed");
+#ifndef GODEZ_2D_ONLY
 		} else if (Object::cast_to<Node3D>(n)) {
 			Node3DEditor *node_3d_editor = Node3DEditor::get_singleton();
 			undo_redo->add_do_method(node_3d_editor, "emit_signal", "item_lock_status_changed");
@@ -245,6 +249,7 @@ void SceneTreeEditor::_cell_button_pressed(Object *p_item, int p_column, int p_i
 			undo_redo->add_undo_method(node_3d_editor, "_refresh_menu_icons");
 			undo_redo->add_do_method(node_3d_editor, "update_transform_gizmo");
 			undo_redo->add_undo_method(node_3d_editor, "update_transform_gizmo");
+#endif // GODEZ_2D_ONLY
 		}
 		undo_redo->commit_action();
 	} else if (p_id == BUTTON_PIN) {
@@ -256,7 +261,7 @@ void SceneTreeEditor::_cell_button_pressed(Object *p_item, int p_column, int p_i
 	} else if (p_id == BUTTON_GROUP) {
 		undo_redo->create_action(TTR("Ungroup Children"));
 
-		if (n->is_class("CanvasItem") || n->is_class("Node3D")) {
+		if (n->is_class("CanvasItem")) {
 			undo_redo->add_do_method(n, "remove_meta", "_edit_group_");
 			undo_redo->add_undo_method(n, "set_meta", "_edit_group_", true);
 			undo_redo->add_do_method(this, "emit_signal", "node_changed");
