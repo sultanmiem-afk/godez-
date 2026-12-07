@@ -177,6 +177,8 @@ class SceneTreeDock : public EditorDock {
 	PopupMenu *menu = nullptr;
 	PopupMenu *menu_subresources = nullptr;
 	PopupMenu *menu_properties = nullptr;
+	PopupMenu *ez_components_menu = nullptr;
+	Node *ez_components_target = nullptr;
 	ConfirmationDialog *clear_inherit_confirm = nullptr;
 
 	bool first_enter = true;
@@ -228,6 +230,8 @@ class SceneTreeDock : public EditorDock {
 	bool _track_inherit(const String &p_target_scene_path, Node *p_desired_node);
 
 	void _node_selected();
+	void _ez_add_requested(Node *p_node);
+	void _ez_components_menu_option(int p_id);
 	void _node_renamed();
 	void _script_created(Ref<Script> p_script);
 	void _shader_created(Ref<Shader> p_shader);
