@@ -265,3 +265,5 @@ jobs:
           path: bin/android_editor_builds/*.apk
           if-no-files-found: error
           retention-days: 14
+
+# Re-run validation for the editor 3D symbol-linkage fix.
