@@ -828,6 +828,33 @@ void CanvasItemEditor::_selection_menu_hide() {
 	selection_menu->reset_size();
 }
 
+void CanvasItemEditor::_ez_create_menu_selected(int p_id) {
+	if (!add_node_dialog) {
+		return;
+	}
+
+	// Keep node creation inside Godot's native CreateDialog and UndoRedo flow.
+	// The menu only changes the ClassDB filter before opening that dialog.
+	switch (p_id) {
+		case 0: {
+			add_node_dialog->set_base_type("CanvasItem");
+		} break;
+		case 1: {
+			add_node_dialog->set_base_type("CollisionObject2D");
+		} break;
+		case 2: {
+			add_node_dialog->set_base_type("Control");
+		} break;
+		case 3: {
+			add_node_dialog->set_base_type("Node");
+		} break;
+		default:
+			return;
+	}
+
+	add_node_dialog->popup_create(true);
+}
+
 void CanvasItemEditor::_add_node_pressed(int p_result) {
 	switch (p_result) {
 		case ADD_NODE: {
@@ -4116,6 +4143,20 @@ CanvasItemEditor::CanvasItemEditor() {
 	scene_paint_button->set_shortcut(ED_SHORTCUT("canvas_item_editor/scene_paint_mode", TTRC("Scene Paint Mode"), Key::B, true));
 	scene_paint_button->set_shortcut_context(this);
 	scene_paint_button->set_accessibility_name(TTRC("Scene Paint Mode"));
+
+	ez_create_button = memnew(MenuButton);
+	ez_create_button->set_text(TTR("EZ Create"));
+	ez_create_button->set_tooltip_text(TTR("Quickly create 2D nodes and components"));
+	ez_create_button->set_theme_type_variation(SceneStringName(FlatButton));
+	ez_create_button->set_accessibility_name(TTRC("EZ Create"));
+	input_hbox->add_child(ez_create_button);
+	PopupMenu *ez_create_popup = ez_create_button->get_popup();
+	ez_create_popup->add_icon_item(get_editor_theme_icon(SNAME("Add")), TTR("2D Nodes"), 0);
+	ez_create_popup->add_icon_item(get_editor_theme_icon(SNAME("Node2D")), TTR("2D Physics"), 1);
+	ez_create_popup->add_icon_item(get_editor_theme_icon(SNAME("Control")), TTR("UI Controls"), 2);
+	ez_create_popup->add_separator();
+	ez_create_popup->add_icon_item(get_editor_theme_icon(SNAME("Search")), TTR("Browse All Godot Nodes..."), 3);
+	ez_create_popup->connect(SceneStringName(id_pressed), callable_mp(this, &CanvasItemEditor::_ez_create_menu_selected));
 
 	VSeparator *vsep = memnew(VSeparator);
 	vsep->set_theme_type_variation("VSeparatorButtonGroup");
