@@ -274,6 +274,7 @@ private:
 	PopupMenu *gizmos_menu = nullptr;
 	HBoxContainer *animation_hb = nullptr;
 	MenuButton *animation_menu = nullptr;
+	MenuButton *ez_create_button = nullptr;
 
 	Button *key_loc_button = nullptr;
 	Button *key_rot_button = nullptr;
@@ -343,6 +344,7 @@ private:
 	void _selection_result_pressed(int);
 	void _selection_menu_hide();
 	void _add_node_pressed(int p_result);
+	void _ez_create_menu_selected(int p_id);
 	void _create_node();
 	void _instantiate_scene(const String &p_path);
 	void _update_editor_settings();
