@@ -13,9 +13,9 @@ SConscript("main/SCsub")
 SConscript("gui/SCsub")
 if not env["disable_2d"]:
     SConscript("2d/SCsub")
-# Keep scene-side 3D compatibility objects linkable for GODEZ editor code paths.
-# Other disable_3d builds continue to omit the 3D scene sources.
-if env["godez_2d_only"] or not env["disable_3d"]:
+# GODEZ's 2D-only build removes 3D Viewport APIs at compile time, so
+# 3D scene sources must not be compiled in that configuration.
+if not env["godez_2d_only"] and not env["disable_3d"]:
     SConscript("3d/SCsub")
 SConscript("animation/SCsub")
 SConscript("audio/SCsub")
