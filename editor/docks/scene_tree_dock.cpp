@@ -2001,7 +2001,7 @@ void SceneTreeDock::_ez_add_requested(Node *p_node) {
 		return;
 	}
 
-	ez_components_target = p_node;
+	ez_components_target = p_node->get_instance_id();
 	scene_tree->set_selected(p_node, false);
 	if (ez_components_menu) {
 		ez_components_menu->queue_free();
@@ -2017,10 +2017,11 @@ void SceneTreeDock::_ez_add_requested(Node *p_node) {
 }
 
 void SceneTreeDock::_ez_components_menu_option(int p_id) {
-	if (!ez_components_target || !ObjectDB::get_instance(ez_components_target->get_instance_id())) {
+	Node *target = ObjectDB::get_instance<Node>(ez_components_target);
+	if (!target) {
 		return;
 	}
-	scene_tree->set_selected(ez_components_target, false);
+	scene_tree->set_selected(target, false);
 	if (p_id == 0) {
 		_tool_selected(TOOL_ATTACH_SCRIPT, false);
 	} else if (p_id == 1) {
