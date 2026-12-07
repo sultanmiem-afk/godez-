@@ -178,7 +178,7 @@ class SceneTreeDock : public EditorDock {
 	PopupMenu *menu_subresources = nullptr;
 	PopupMenu *menu_properties = nullptr;
 	PopupMenu *ez_components_menu = nullptr;
-	Node *ez_components_target = nullptr;
+	ObjectID ez_components_target;
 	ConfirmationDialog *clear_inherit_confirm = nullptr;
 
 	bool first_enter = true;
