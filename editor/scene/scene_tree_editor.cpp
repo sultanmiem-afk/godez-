@@ -207,6 +207,8 @@ void SceneTreeEditor::_cell_button_pressed(Object *p_item, int p_column, int p_i
 		} else {
 			emit_signal(SNAME("open"), n->get_scene_file_path());
 		}
+	} else if (p_id == BUTTON_EZ_ADD) {
+		emit_signal(SNAME("ez_add_requested"), n);
 	} else if (p_id == BUTTON_SCRIPT) {
 		Ref<Script> script_typed = n->get_script();
 		if (script_typed.is_valid()) {
@@ -536,6 +538,10 @@ void SceneTreeEditor::_update_node(Node *p_node, TreeItem *p_item, bool p_part_o
 		if (!p_node->is_connected(CoreStringName(script_changed), callable_mp(this, &SceneTreeEditor::_node_script_changed))) {
 			p_node->connect(CoreStringName(script_changed), callable_mp(this, &SceneTreeEditor::_node_script_changed).bind(p_node));
 		}
+	}
+
+	if (is_scene_tree_dock && !connect_to_script_mode) {
+		p_item->add_button(0, get_editor_theme_icon(SNAME("Add")), BUTTON_EZ_ADD, false, TTR("EZ Components: add a script or engine node to this item."));
 	}
 
 	if (connecting_signal) {
@@ -2291,6 +2297,7 @@ void SceneTreeEditor::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("update_tree"), &SceneTreeEditor::update_tree);
 
 	ADD_SIGNAL(MethodInfo("node_selected"));
+	ADD_SIGNAL(MethodInfo("ez_add_requested", PropertyInfo(Variant::OBJECT, "node", PROPERTY_HINT_RESOURCE_TYPE, "Node")));
 	ADD_SIGNAL(MethodInfo("node_renamed"));
 	ADD_SIGNAL(MethodInfo("node_prerename"));
 	ADD_SIGNAL(MethodInfo("node_changed"));
