@@ -2,6 +2,7 @@ name: GODEZ 2D Validation
 # Validate GODEZ quick asset creation menu.
 # Validate quick node, scene, and script actions.
 # Validate the quick script actions menu.
+# Validate EZ Create toolbar and 2D node filters.
 # Re-run validation after the latest 2D-only source fixes.
 # Rebuild after excluding 3D import settings and preserving 2D navigation resources.
 
