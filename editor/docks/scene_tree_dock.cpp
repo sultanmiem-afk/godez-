@@ -1996,6 +1996,41 @@ void SceneTreeDock::_node_selected() {
 	_handle_select(node);
 }
 
+void SceneTreeDock::_ez_add_requested(Node *p_node) {
+	if (!p_node || !profile_allow_editing) {
+		return;
+	}
+
+	ez_components_target = p_node;
+	scene_tree->set_selected(p_node, false);
+	if (ez_components_menu) {
+		ez_components_menu->queue_free();
+	}
+	ez_components_menu = memnew(PopupMenu);
+	add_child(ez_components_menu);
+	ez_components_menu->add_icon_item(get_editor_theme_icon(SNAME("ScriptCreate")), TTR("Attach Script..."), 0);
+	ez_components_menu->add_separator();
+	ez_components_menu->add_icon_item(get_editor_theme_icon(SNAME("Add")), TTR("Browse Godot Nodes and Components..."), 1);
+	ez_components_menu->set_min_size(Size2(260, 0) * EDSCALE);
+	ez_components_menu->connect(SceneStringName(id_pressed), callable_mp(this, &SceneTreeDock::_ez_components_menu_option));
+	ez_components_menu->popup_centered();
+}
+
+void SceneTreeDock::_ez_components_menu_option(int p_id) {
+	if (!ez_components_target || !ObjectDB::get_instance(ez_components_target->get_instance_id())) {
+		return;
+	}
+	scene_tree->set_selected(ez_components_target, false);
+	if (p_id == 0) {
+		_tool_selected(TOOL_ATTACH_SCRIPT, false);
+	} else if (p_id == 1) {
+		// Reuse Godot's native CreateDialog so the full ClassDB node catalog,
+		// inheritance filtering, favorites, and creation pipeline remain available.
+		create_dialog->set_base_type("Node");
+		create_dialog->popup_create(true);
+	}
+}
+
 void SceneTreeDock::_node_renamed() {
 	_node_selected();
 }
@@ -5428,6 +5463,7 @@ SceneTreeDock::SceneTreeDock(Node *p_scene_root, EditorSelection *p_editor_selec
 	scene_tree->connect("rmb_pressed", callable_mp(this, &SceneTreeDock::_tree_rmb));
 
 	scene_tree->connect("node_selected", callable_mp(this, &SceneTreeDock::_node_selected), CONNECT_DEFERRED);
+	scene_tree->connect("ez_add_requested", callable_mp(this, &SceneTreeDock::_ez_add_requested));
 	scene_tree->connect("node_renamed", callable_mp(this, &SceneTreeDock::_node_renamed), CONNECT_DEFERRED);
 	scene_tree->connect("node_prerename", callable_mp(this, &SceneTreeDock::_node_prerenamed));
 	scene_tree->connect("open", callable_mp(this, &SceneTreeDock::_load_request));
